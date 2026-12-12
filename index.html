@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d46a8c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="Meu Cantinho — organização do dia, estudos, treino e planos, feita com carinho." />
+  <title>Meu Cantinho · Bernardo</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <div class="app">
+    <header class="hero">
+      <div class="hero-top-row">
+        <p class="eyebrow">feito com carinho para o Bernardo</p>
+        <button class="settings-gear" id="openSettingsBtn" type="button" aria-label="Abrir ajustes" aria-haspopup="dialog">⚙️ <span class="gear-text">Ajustes</span></button>
+      </div>
+      <h1 class="hero-title">Meu Cantinho <span class="hero-spark" aria-hidden="true">✦</span></h1>
+      <p class="hero-sub">Um lugar leve para organizar o dia, os estudos, o treino e os planos.</p>
+      <div class="dedication">
+        <span class="dedication-heart" aria-hidden="true">♥</span>
+        <span>Para <strong id="heroName">Bernardo</strong>, com carinho.</span>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Seções">
+      <button class="tab active" data-tab="hoje" aria-selected="true">
+        <span class="tab-icon" aria-hidden="true">☀️</span><span class="tab-label">Hoje</span>
+      </button>
+      <button class="tab" data-tab="semana" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">🗓️</span><span class="tab-label">Semana</span>
+      </button>
+      <button class="tab" data-tab="autocuidado" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">🌸</span><span class="tab-label">Cuidados</span>
+      </button>
+      <button class="tab" data-tab="notas" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">📝</span><span class="tab-label">Notas</span>
+      </button>
+      <button class="tab" data-tab="gatos" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">🐱</span><span class="tab-label">Gatinhos</span>
+      </button>
+      <button class="tab" data-tab="sugestoes" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">💡</span><span class="tab-label">Ideias</span>
+      </button>
+    </nav>
+
+    <!-- HOJE -->
+    <main>
+    <section class="panel active" id="panel-hoje">
+      <div class="greeting-card card">
+        <div class="greeting-top">
+          <div>
+            <p class="greeting-label" id="greetingLabel">Bom dia</p>
+            <h2 class="greeting-date" id="greetingDate"></h2>
+          </div>
+          <div class="progress-ring-wrap" aria-label="Progresso do dia">
+            <svg class="progress-ring" viewBox="0 0 44 44">
+              <circle class="ring-bg" cx="22" cy="22" r="18"/>
+              <circle class="ring-fill" id="ringFill" cx="22" cy="22" r="18"/>
+            </svg>
+            <span class="ring-text" id="ringText">0%</span>
+          </div>
+        </div>
+        <p class="greeting-quote" id="greetingQuote"></p>
+        <p class="welcome-back" id="welcomeBack" hidden></p>
+      </div>
+
+      <div class="card card-focus" id="focusCard">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Com calma</p>
+            <h2 class="card-title">Uma coisinha agora</h2>
+          </div>
+          <span class="pill pill-rose" id="focusStatus">sem pressa</span>
+        </div>
+        <p class="focus-task" id="focusTask">Escolha uma coisinha lá embaixo ou despeje o que está na sua cabeça.</p>
+        <div class="focus-timer" aria-label="Temporizador suave">
+          <div class="timer-visual">
+            <svg class="timer-ring" viewBox="0 0 44 44">
+              <circle class="ring-bg" cx="22" cy="22" r="18"/>
+              <circle class="ring-fill timer-fill" id="timerFill" cx="22" cy="22" r="18"/>
+            </svg>
+            <span class="ring-text" id="timerText">10:00</span>
+          </div>
+          <div class="timer-controls">
+            <div class="timer-presets" id="timerPresets">
+              <button type="button" class="chip-btn" data-min="5">5 min</button>
+              <button type="button" class="chip-btn active" data-min="10">10 min</button>
+              <button type="button" class="chip-btn" data-min="15">15 min</button>
+              <button type="button" class="chip-btn" data-min="20">20 min</button>
+            </div>
+            <div class="timer-actions">
+              <button type="button" class="btn-primary-soft" id="timerToggle">Começar</button>
+              <button type="button" class="btn-ghost" id="timerReset">Recomeçar</button>
+            </div>
+          </div>
+        </div>
+        <p class="muted small-note">O tempo é só um carinho, não uma cobrança. Pode pausar quando quiser.</p>
+      </div>
+
+      <div class="card card-soft">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Como estou hoje?</p>
+            <h2 class="card-title">Meu ritmo</h2>
+          </div>
+          <span class="pill" id="energyLabel">leve</span>
+        </div>
+        <p class="muted">Escolha o que combina com sua energia. O app só ajusta a sugestão, sem cobrança.</p>
+        <div class="energy-row" id="energyRow">
+          <button type="button" class="energy-btn" data-energy="baixa"><span class="energy-emoji">🌿</span><span>Dia leve</span><small>1 a 2 coisinhas</small></button>
+          <button type="button" class="energy-btn active" data-energy="media"><span class="energy-emoji">🌸</span><span>Dia ok</span><small>até 3 coisinhas</small></button>
+          <button type="button" class="energy-btn" data-energy="alta"><span class="energy-emoji">✨</span><span>Dia com energia</span><small>até 5 coisinhas</small></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Tirar da cabeça</p>
+            <h2 class="card-title">Despejo mental</h2>
+          </div>
+          <span class="pill">alívio</span>
+        </div>
+        <p class="muted">Escreva tudo que está na sua cabeça, uma coisa por linha. Eu transformo em passinhos.</p>
+        <textarea class="notes-area dump-area" id="dumpArea" placeholder="Ex:&#10;Lavar a louça&#10;Mandar mensagem&#10;Comprar ração dos gatos" rows="4"></textarea>
+        <div class="dump-actions">
+          <button type="button" class="btn-primary-soft" id="dumpBtn">Transformar em passinhos</button>
+          <button type="button" class="btn-ghost" id="dumpClearBtn">Limpar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Foco do dia</p>
+            <h2 class="card-title">Minhas prioridades</h2>
+          </div>
+          <span class="pill" id="todoCount">0/0</span>
+        </div>
+        <p class="muted small-note" id="energyHint" style="margin-top:-4px;margin-bottom:10px;"></p>
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="more-tasks" id="moreTasksWrap" hidden>
+          <button type="button" class="btn-ghost btn-more" id="moreTasksBtn">Ver mais coisinhas</button>
+        </div>
+        <form class="add-row" id="todoForm" autocomplete="off">
+          <input class="input" id="todoInput" type="text" placeholder="Adicionar uma coisinha..." maxlength="80" />
+          <button class="btn-add" type="submit" aria-label="Adicionar tarefa">+</button>
+        </form>
+      </div>
+
+      <div class="card card-soft">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Bem-estar</p>
+            <h2 class="card-title">Água de hoje</h2>
+          </div>
+          <span class="pill pill-rose" id="waterCount">0 copos</span>
+        </div>
+        <div class="water-cups" id="waterCups" aria-label="Copos de água"></div>
+        <p class="muted small-note">Toque nos copos para registrar. Meta: 8 copos.</p>
+      </div>
+    </section>
+
+    <!-- SEMANA -->
+    <section class="panel" id="panel-semana">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Visão geral</p>
+            <h2 class="card-title">Minha semana</h2>
+          </div>
+          <button class="btn-ghost" id="clearWeekBtn" type="button">Limpar</button>
+        </div>
+        <p class="muted">Toque em um dia para planejar. O que você marcar fica salvo.</p>
+        <div class="week-grid" id="weekGrid"></div>
+      </div>
+
+      <div class="card" id="dayEditorCard">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Planejamento</p>
+            <h2 class="card-title" id="dayEditorTitle">Segunda</h2>
+          </div>
+          <span class="pill" id="dayCount">0/0</span>
+        </div>
+        <ul class="todo-list" id="dayList"></ul>
+        <form class="add-row" id="dayForm" autocomplete="off">
+          <input class="input" id="dayInput" type="text" placeholder="Adicionar algo para este dia..." maxlength="80" />
+          <button class="btn-add" type="submit" aria-label="Adicionar">+</button>
+        </form>
+      </div>
+
+      <div class="card" id="calendarCard">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Datas pontuais</p>
+            <h2 class="card-title" id="calendarTitle">Dezembro 2026</h2>
+          </div>
+          <div class="calendar-nav">
+            <button class="btn-ghost btn-tiny" id="calPrev" type="button" aria-label="Mês anterior">‹</button>
+            <button class="btn-ghost btn-tiny" id="calToday" type="button">Hoje</button>
+            <button class="btn-ghost btn-tiny" id="calNext" type="button" aria-label="Próximo mês">›</button>
+          </div>
+        </div>
+        <p class="muted">Consultas, aniversários, lembretes de datas. A rotina da semana fica na grade acima.</p>
+        <div class="calendar-weekdays" aria-hidden="true">
+          <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="calendar-day-editor">
+          <div class="card-head" style="margin-top:14px;">
+            <div>
+              <p class="card-eyebrow">Dia escolhido</p>
+              <h3 class="card-title" id="calDayTitle">Hoje</h3>
+            </div>
+            <span class="pill" id="calDayCount">0/0</span>
+          </div>
+          <ul class="todo-list" id="calDayList"></ul>
+          <form class="add-row" id="calForm" autocomplete="off">
+            <input class="input" id="calInput" type="text" placeholder="Adicionar algo para este dia..." maxlength="80" />
+            <button class="btn-add" type="submit" aria-label="Adicionar">+</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTOCUIDADO -->
+    <section class="panel" id="panel-autocuidado">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Rotina de amor-próprio</p>
+            <h2 class="card-title">Meus cuidados</h2>
+          </div>
+          <span class="pill" id="careCount">0/0</span>
+        </div>
+        <p class="muted">Pequenos hábitos que fazem diferença. Marque o que você fez hoje.</p>
+        <div class="care-progress">
+          <div class="care-progress-bar"><div class="care-progress-fill" id="careFill"></div></div>
+          <span class="care-progress-text" id="carePercent">0%</span>
+        </div>
+        <ul class="care-list" id="careList"></ul>
+        <form class="add-row" id="careForm" autocomplete="off">
+          <input class="input" id="careInput" type="text" placeholder="Adicionar um cuidado..." maxlength="60" />
+          <button class="btn-add" type="submit" aria-label="Adicionar cuidado">+</button>
+        </form>
+      </div>
+
+      <div class="card card-soft">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Seu ritmo</p>
+            <h2 class="card-title">Ciclos de cuidado</h2>
+          </div>
+          <span class="pill pill-rose" id="cycleBadge">0 ciclos</span>
+        </div>
+        <p class="muted">Toda vez que você completa todos os cuidados, um ciclo é contado. Sem cobrança, só celebração.</p>
+        <div class="cycle-row">
+          <div class="cycle-hearts" id="cycleHearts" aria-label="Ciclos concluídos"></div>
+          <button class="btn-ghost" id="resetCareBtn" type="button">Recomeçar dia</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTAS -->
+    <section class="panel" id="panel-notas">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Seu espaço</p>
+            <h2 class="card-title">Anotações</h2>
+          </div>
+          <span class="pill" id="noteSaved">salvo</span>
+        </div>
+        <p class="muted">Escreva o que quiser: listas, lembretes, ideias, sentimentos. Fica salvo só aqui no seu celular.</p>
+        <textarea class="notes-area" id="notesArea" placeholder="Escreva aqui..." rows="12"></textarea>
+      </div>
+
+      <div class="card card-message">
+        <p class="message-eyebrow">um recadinho</p>
+        <p class="message-text">"Que você lembre que cuidar de você também faz parte de dar conta de tudo."</p>
+        <p class="message-sign">— com carinho, Peter</p>
+      </div>
+    </section>
+
+    <!-- GATINHOS -->
+    <section class="panel" id="panel-gatos">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Meus bichinhos</p>
+            <h2 class="card-title">Cuidar dos gatinhos</h2>
+          </div>
+          <span class="pill" id="catCount">0/0</span>
+        </div>
+        <p class="muted">Marque os cuidados de hoje dos seus gatos. O que você fizer fica salvo.</p>
+        <div class="care-progress">
+          <div class="care-progress-bar"><div class="care-progress-fill" id="catFill"></div></div>
+          <span class="care-progress-text" id="catPercent">0%</span>
+        </div>
+        <ul class="care-list" id="catList"></ul>
+        <form class="add-row" id="catForm" autocomplete="off">
+          <input class="input" id="catInput" type="text" placeholder="Adicionar um cuidado..." maxlength="60" />
+          <button class="btn-add" type="submit" aria-label="Adicionar cuidado">+</button>
+        </form>
+      </div>
+
+      <div class="card card-soft">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Álbum</p>
+            <h2 class="card-title">Fotos dos gatinhos</h2>
+          </div>
+          <label class="btn-ghost btn-photo" for="catPhotoInput">+ Foto</label>
+          <input id="catPhotoInput" type="file" accept="image/*" multiple hidden />
+        </div>
+        <p class="muted">Guarde aqui as fotos mais fofas. Elas ficam salvas só neste aparelho.</p>
+        <div class="photo-grid" id="catPhotos"></div>
+        <p class="muted small-note" id="catPhotoHint"></p>
+      </div>
+    </section>
+
+    <!-- SUGESTÕES -->
+    <section class="panel" id="panel-sugestoes">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Sua voz</p>
+            <h2 class="card-title">Suas ideias para o cantinho</h2>
+          </div>
+          <span class="pill pill-rose">ideias</span>
+        </div>
+        <p class="muted">Escreva o que faria o cantinho ficar mais a sua cara. A ideia fica guardada e pode ir para o Peter.</p>
+        <textarea class="notes-area" id="suggestionText" placeholder="Ex: queria um espaço para os meus estudos...&#10;ou um lembrete do remédio..." rows="4"></textarea>
+        <div class="suggestion-actions">
+          <button type="button" class="btn-primary-soft" id="suggestionEmail">Enviar por e-mail</button>
+          <button type="button" class="btn-ghost" id="suggestionWhatsapp">Enviar no WhatsApp</button>
+          <button type="button" class="btn-ghost" id="suggestionCopy">Copiar</button>
+        </div>
+        <p class="muted small-note" id="suggestionMsg" aria-live="polite"></p>
+      </div>
+
+      <div class="card card-soft">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Guardadas</p>
+            <h2 class="card-title">Ideias guardadas</h2>
+          </div>
+          <span class="pill" id="suggestionCount">0</span>
+        </div>
+        <p class="muted">Ficam salvas aqui para você lembrar. As enviadas também ficam registradas.</p>
+        <ul class="suggestion-list" id="suggestionList"></ul>
+      </div>
+    </section>
+    </main>
+
+    <footer class="footer">
+      <p id="footerText">Meu Cantinho · feito para Bernardo</p>
+      <button class="btn-ghost btn-tiny" id="installBtn" type="button" hidden>Instalar app</button>
+    </footer>
+  </div>
+
+  <div class="settings-overlay" id="settingsOverlay" aria-hidden="true">
+    <div class="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head">
+        <div>
+          <p class="card-eyebrow">Do seu jeitinho</p>
+          <h2 class="card-title" id="settingsTitle">Ajustes do cantinho</h2>
+        </div>
+        <button class="btn-ghost" id="closeSettingsBtn" type="button">Fechar</button>
+      </div>
+      <p class="muted" style="margin-bottom:14px;">Você manda aqui. Tudo fica salvo só neste aparelho.</p>
+
+      <div class="setting-group">
+        <p class="setting-label">Seu nome</p>
+        <input class="input" id="setName" type="text" maxlength="24" placeholder="Como você quer ser chamada?" />
+      </div>
+
+      <div class="setting-group">
+        <p class="setting-label">Tema</p>
+        <div class="choice-row" id="themeChoices">
+          <button type="button" class="choice-btn" data-theme="rose">Rosé</button>
+          <button type="button" class="choice-btn" data-theme="lavanda">Lavanda</button>
+          <button type="button" class="choice-btn" data-theme="pessego">Pêssego</button>
+          <button type="button" class="choice-btn" data-theme="verde">Verde</button>
+          <button type="button" class="choice-btn" data-theme="noite">Noite</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <p class="setting-label">Tamanho da letra</p>
+        <div class="choice-row" id="fontChoices">
+          <button type="button" class="choice-btn" data-font="normal">Normal</button>
+          <button type="button" class="choice-btn" data-font="grande">Grande</button>
+          <button type="button" class="choice-btn" data-font="maior">Maior</button>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <p class="setting-label">Leitura confortável</p>
+        <label class="toggle-row"><span>Texto mais espaçado e fácil de ler</span><input type="checkbox" id="setDyslexia" class="toggle-input" /></label>
+        <label class="toggle-row"><span>Menos movimento/animações</span><input type="checkbox" id="setMotion" class="toggle-input" /></label>
+        <label class="toggle-row"><span>Contraste mais forte</span><input type="checkbox" id="setContrast" class="toggle-input" /></label>
+      </div>
+
+      <div class="setting-group">
+        <p class="setting-label">Abas para mostrar</p>
+        <p class="muted small-note" style="margin-top:-2px;margin-bottom:10px;">Esconda o que você não usa. Dá para ligar de novo quando quiser.</p>
+        <div class="toggle-grid">
+          <label class="toggle-row"><span>☀️ Hoje</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="hoje" checked disabled /></label>
+          <label class="toggle-row"><span>🗓️ Semana</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="semana" /></label>
+          <label class="toggle-row"><span>🌸 Cuidados</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="autocuidado" /></label>
+          <label class="toggle-row"><span>📝 Notas</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="notas" /></label>
+          <label class="toggle-row"><span>🐱 Gatinhos</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="gatos" /></label>
+          <label class="toggle-row"><span>💡 Sugestões</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="sugestoes" /></label>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <p class="setting-label">Sua conta (seus dados)</p>
+        <div class="data-actions">
+          <button type="button" class="btn-ghost" id="exportBtn">Guardar cópia (baixar)</button>
+          <label class="btn-ghost btn-photo" for="importInput">Trazer cópia</label>
+          <input id="importInput" type="file" accept="application/json" hidden />
+        </div>
+        <p class="muted small-note">A cópia guarda suas tarefas, notas e fotos neste arquivo. Nada vai para a internet.</p>
+        <p class="muted small-note" id="settingsMsg" aria-live="polite"></p>
+      </div>
+
+      <div class="setting-group setting-danger">
+        <p class="setting-label">Recomeçar</p>
+        <button type="button" class="btn-ghost btn-danger" id="resetAllBtn">Apagar tudo deste aparelho</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
