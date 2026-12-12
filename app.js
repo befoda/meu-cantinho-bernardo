@@ -136,6 +136,15 @@
       const target = tab.dataset.tab;
       tabs.forEach(t => { t.classList.toggle('active', t.dataset.tab === target); t.setAttribute('aria-selected', t.dataset.tab === target ? 'true' : 'false'); });
       panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      if (target === 'dashboard') renderDashboard();
+      if (target === 'spotify') renderSpotify();
+    });
+  });
+
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = tabs.find(x => x.dataset.tab === btn.dataset.goto);
+      if (t) t.click();
     });
   });
 
@@ -155,7 +164,7 @@
     return state.energy.level === 'baixa' ? 2 : state.energy.level === 'alta' ? 5 : 3;
   }
   function energyName() {
-    return state.energy.level === 'baixa' ? 'leve' : state.energy.level === 'alta' ? 'com energia' : 'ok';
+    return state.energy.level === 'baixa' ? 'baixa' : state.energy.level === 'alta' ? 'alta' : 'média';
   }
 
   // --- Progress ring (today) ---
@@ -179,9 +188,9 @@
     const total = state.today.items.length;
     const limit = energyLimit();
     if (total > limit && !state.ui.showAllTasks) {
-      hint.textContent = `Mostrando ${limit} de ${total} coisinhas — no ritmo de um dia ${energyName()}.`;
+      hint.textContent = `Mostrando ${limit} de ${total} prioridades — no ritmo de energia ${energyName()}.`;
     } else if (level === 'baixa') {
-      hint.textContent = 'Dia leve: foque só no que importa agora. O resto pode esperar.';
+      hint.textContent = 'Energia baixa: foque só no que importa agora. O resto pode esperar.';
     } else {
       hint.textContent = '';
     }
@@ -192,7 +201,7 @@
     const el = document.getElementById('focusTask');
     const status = document.getElementById('focusStatus');
     if (!next) {
-      el.textContent = state.today.items.length ? 'Você já cuidou do que importava hoje. Orgulho de você. 💗' : 'Escolha uma coisinha lá embaixo ou despeje o que está na sua cabeça.';
+      el.textContent = state.today.items.length ? 'Você já cuidou do que importava hoje.' : 'Escolha uma prioridade abaixo ou capture o que está na cabeça.';
       status.textContent = state.today.items.length ? 'feito por hoje' : 'sem pressa';
     } else {
       el.textContent = next.text;
@@ -207,7 +216,7 @@
     const limit = energyLimit();
     const visible = (!state.ui.showAllTasks && items.length > limit) ? items.slice(0, limit) : items;
     if (items.length === 0) {
-      todoList.innerHTML = '<li class="empty-state">Nenhuma coisinha por aqui. Comece leve ✨</li>';
+      todoList.innerHTML = '<li class="empty-state">Nenhuma prioridade por aqui. Comece pela mais simples.</li>';
     } else {
       todoList.innerHTML = visible.map(item => `
         <li class="todo-item ${item.done ? 'done' : ''}" data-id="${item.id}">
@@ -220,7 +229,7 @@
     const moreBtn = document.getElementById('moreTasksBtn');
     if (items.length > limit) {
       moreWrap.hidden = false;
-      moreBtn.textContent = state.ui.showAllTasks ? 'Mostrar menos' : `Ver mais ${items.length - limit} coisinha${(items.length - limit) === 1 ? '' : 's'}`;
+      moreBtn.textContent = state.ui.showAllTasks ? 'Mostrar menos' : `Ver mais ${items.length - limit} prioridade${(items.length - limit) === 1 ? '' : 's'}`;
     } else {
       moreWrap.hidden = true;
     }
@@ -310,7 +319,7 @@
       timerEndAt = null;
       stopTimerTick();
       const st = document.getElementById('focusStatus');
-      st.textContent = 'tempo concluído, com carinho';
+      st.textContent = 'tempo concluído';
       try { if (navigator.vibrate) navigator.vibrate([80,60,80]); } catch(e) {}
     }
     renderTimer();
@@ -596,9 +605,9 @@
   function renderCycles() {
     const wrap = document.getElementById('cycleHearts');
     const n = state.care.cycles || 0;
-    if (n === 0) { wrap.innerHTML = '<span class="cycle-empty">Complete seus cuidados para ganhar um coração.</span>'; return; }
+    if (n === 0) { wrap.innerHTML = '<span class="cycle-empty">Complete seus cuidados para fechar um ciclo.</span>'; return; }
     const show = Math.min(n, 30);
-    let html = Array.from({length: show}, () => '<span class="cycle-heart">♥</span>').join('');
+    let html = Array.from({length: show}, () => '<span class="cycle-heart">▮</span>').join('');
     if (n > show) html += `<span class="muted" style="font-size:13px;margin-left:4px;">+${n-show}</span>`;
     wrap.innerHTML = html;
   }
@@ -703,7 +712,7 @@
   function renderCatPhotos() {
     const photos = state.cats.photos || [];
     if (photos.length === 0) {
-      catPhotos.innerHTML = '<div class="photo-empty">Nenhuma foto ainda. Toque em “+ Foto” para guardar um momento fofo 🐾</div>';
+      catPhotos.innerHTML = '<div class="photo-empty">Nenhuma foto ainda. Toque em “+ Foto” para guardar um registro.</div>';
       catPhotoHint.textContent = '';
       return;
     }
@@ -807,7 +816,7 @@
     const now = todayKey();
     if (last && last !== now) {
       el.hidden = false;
-      el.textContent = 'Que bom te ver por aqui. Sem pressa: comece por uma coisinha só. 💗';
+      el.textContent = 'Que bom te ver por aqui. Comece por uma prioridade só.';
     } else {
       el.hidden = true;
     }
@@ -820,12 +829,13 @@
   const DEFAULT_SETTINGS = {
     v: 1,
     name: '',
-    theme: 'verde',
+    theme: 'obsidiana',
     font: 'normal',
     reading: false,
     reduceMotion: null, // null = follow system
     contrast: false,
-    tabs: { hoje: true, semana: true, autocuidado: true, notas: true, gatos: true, sugestoes: true }
+    tabs: { dashboard: true, hoje: true, semana: true, autocuidado: true, notas: true, gatos: true, sugestoes: true, spotify: true },
+    spotifyUrl: ''
   };
   function loadSettings() {
     try {
@@ -834,7 +844,8 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') throw new Error('bad');
       const merged = { ...DEFAULT_SETTINGS, ...parsed, tabs: { ...DEFAULT_SETTINGS.tabs, ...(parsed.tabs || {}) } };
-      if (!['rose','lavanda','pessego','verde','noite'].includes(merged.theme)) merged.theme = 'verde';
+      if (!['obsidiana','rose','lavanda','pessego','verde','noite'].includes(merged.theme)) merged.theme = 'obsidiana';
+      if (typeof merged.spotifyUrl !== 'string') merged.spotifyUrl = '';
       if (!['normal','grande','maior'].includes(merged.font)) merged.font = 'normal';
       merged.tabs.hoje = true; // always visible
       return merged;
@@ -851,7 +862,7 @@
   }
   function applySettings() {
     const body = document.body;
-    body.dataset.theme = settings.theme || 'rose';
+    body.dataset.theme = settings.theme || 'obsidiana';
     if (settings.font && settings.font !== 'normal') body.dataset.font = settings.font; else delete body.dataset.font;
     if (settings.reading) body.dataset.reading = 'comfort'; else delete body.dataset.reading;
     const reduce = settings.reduceMotion === null ? systemPrefersReducedMotion() : !!settings.reduceMotion;
@@ -863,10 +874,10 @@
     const heroName = document.getElementById('heroName');
     if (heroName) heroName.textContent = name;
     const footer = document.getElementById('footerText');
-    if (footer) footer.textContent = `Meu Cantinho · feito para ${name}`;
+    if (footer) footer.textContent = `Meu Cantinho · ${name}`;
 
     // tabs visibility
-    const tabKeys = ['semana','autocuidado','notas','gatos','sugestoes'];
+    const tabKeys = ['dashboard','semana','autocuidado','notas','gatos','sugestoes','spotify'];
     let visibleCount = 1; // hoje
     tabKeys.forEach(k => { if (settings.tabs[k]) visibleCount++; });
     if (visibleCount === 0) settings.tabs.hoje = true;
@@ -1001,7 +1012,7 @@
         merged.tabs.hoje = true;
         localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
       }
-      setSettingsMsg('Cópia trazida com carinho. Vou atualizar...');
+      setSettingsMsg('Cópia importada. Atualizando...');
       setTimeout(() => window.location.reload(), 500);
     } catch (err) {
       setSettingsMsg('Não consegui ler essa cópia. Confira se é um arquivo do Meu Cantinho.');
@@ -1101,6 +1112,124 @@
     if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
   } catch(e) {}
 
+  // --- Dashboard ---
+  function dashDateLabel(){
+    const d = new Date();
+    const out = d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' });
+    return out.replace(/\./g,'').replace(/^\w/, c => c.toUpperCase());
+  }
+  function shortDate(key){
+    const [y,m,d] = key.split('-').map(Number);
+    return new Date(y, m-1, d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' }).replace(/\./g,'');
+  }
+  function renderDashboard(){
+    const total = state.today.items.length;
+    const done = state.today.items.filter(i => i.done).length;
+    const first = state.today.items.find(i => !i.done);
+    const water = Math.min(state.water.cups || 0, 8);
+    const careTotal = state.care.items.length;
+    const careDone = state.care.items.filter(i => i.done).length;
+    const weekTotal = state.week.days.reduce((a, d) => a + d.length, 0);
+
+    document.getElementById('dashDate').textContent = dashDateLabel();
+    document.getElementById('dashNow').textContent = first ? first.text : (total ? 'Tudo concluído. Respire.' : 'Nenhuma prioridade pendente.');
+    document.getElementById('dashDone').innerHTML = `${done}<span>/${total}</span>`;
+    document.getElementById('dashWater').innerHTML = `${water}<span>/8</span>`;
+    document.getElementById('dashEnergy').textContent = energyName();
+    document.getElementById('dashEnergyHint').textContent = state.energy.level === 'baixa' ? 'foco no essencial' : state.energy.level === 'alta' ? 'dia de avançar' : 'ritmo do dia';
+    document.getElementById('dashCare').innerHTML = `${careDone}<span>/${careTotal}</span>`;
+    document.getElementById('dashBar').style.width = (total ? Math.round(done/total*100) : 0) + '%';
+    document.getElementById('dashWaterBar').style.width = (water/8*100) + '%';
+    document.getElementById('dashCareBar').style.width = (careTotal ? Math.round(careDone/careTotal*100) : 0) + '%';
+    document.getElementById('dashWeekCount').textContent = `${weekTotal} item${weekTotal === 1 ? '' : 's'}`;
+
+    const today = todayKey();
+    const upcoming = [];
+    Object.keys(state.calendar.byDate || {}).forEach(date => {
+      if (date < today) return;
+      (state.calendar.byDate[date] || []).forEach(item => { if (!item.done) upcoming.push({ date, text: item.text }); });
+    });
+    upcoming.sort((a,b) => a.date.localeCompare(b.date));
+    const up = upcoming.slice(0, 3);
+    const upEl = document.getElementById('dashUpcoming');
+    upEl.innerHTML = up.length ? up.map(u => `
+      <li class="dash-upcoming-item">
+        <span class="dash-upcoming-date">${esc(shortDate(u.date))}</span>
+        <span class="dash-upcoming-text">${esc(u.text)}</span>
+      </li>`).join('') : '<li class="dash-empty">Nenhuma data pontual próxima.</li>';
+
+    const todayIdx = (new Date().getDay() === 0 ? 6 : new Date().getDay() - 1);
+    document.getElementById('dashWeek').innerHTML = Array.from({length:7}, (_, i) => {
+      const items = state.week.days[i] || [];
+      const has = items.length > 0;
+      const allDone = has && items.every(x => x.done);
+      return `<div class="dash-day ${i === todayIdx ? 'today' : ''} ${has ? 'has' : ''} ${allDone ? 'done' : ''}">
+        <span>${DAY_SHORT[(i+1)%7]}</span><b>${dateForWeekIndex(i).getDate()}</b><i></i>
+      </div>`;
+    }).join('');
+  }
+
+  // --- Spotify ---
+  function parseSpotify(input){
+    const v = String(input || '').trim();
+    if (!v) return null;
+    const m = v.match(/(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist|episode|show)\/|spotify:(track|album|playlist|artist|episode|show):)([A-Za-z0-9]+)/i);
+    if (!m) return null;
+    const type = (m[1] || m[2]).toLowerCase();
+    const id = m[3];
+    return { type, id, url: `https://open.spotify.com/${type}/${id}` };
+  }
+  function spotifyEmbed(parsed){
+    if (!parsed) return '';
+    return `https://open.spotify.com/embed/${parsed.type}/${parsed.id}?utm_source=generator&theme=0`;
+  }
+  function renderSpotify(loadNow){
+    const input = document.getElementById('spotifyUrl');
+    const msg = document.getElementById('spotifyMsg');
+    const player = document.getElementById('spotifyPlayer');
+    const actions = document.getElementById('spotifyActions');
+    const open = document.getElementById('spotifyOpen');
+    const title = document.getElementById('spotifyTitle');
+    const parsed = parseSpotify(settings.spotifyUrl);
+    if (input) input.value = settings.spotifyUrl || '';
+    if (!parsed) {
+      if (actions) actions.hidden = true;
+      if (title) title.textContent = 'Nada carregado';
+      if (player) player.innerHTML = '<div class="spotify-placeholder"><p>Cole um link acima para começar.</p><p class="muted small-note">Precisa de internet para tocar. Offline, o player não carrega.</p></div>';
+      return;
+    }
+    if (actions) actions.hidden = false;
+    if (open) open.href = parsed.url;
+    if (title) title.textContent = parsed.type === 'playlist' ? 'Playlist' : parsed.type === 'album' ? 'Álbum' : parsed.type === 'track' ? 'Faixa' : parsed.type === 'artist' ? 'Artista' : 'Player';
+    if (loadNow && navigator.onLine !== false) {
+      const h = (parsed.type === 'track' || parsed.type === 'episode') ? 152 : 352;
+      player.innerHTML = `<iframe title="Spotify" style="border-radius:14px" src="${spotifyEmbed(parsed)}" width="100%" height="${h}" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+      if (msg) msg.textContent = 'Player carregado.';
+    } else {
+      player.innerHTML = `<div class="spotify-placeholder"><p>Player salvo.</p><p class="muted small-note">${navigator.onLine === false ? 'Você está offline. O player precisa de internet.' : 'Toque para carregar quando quiser.'}</p><button type="button" class="btn-primary-soft" id="spotifyPlay">Carregar player</button></div>`;
+      const play = document.getElementById('spotifyPlay');
+      if (play) play.addEventListener('click', () => renderSpotify(true));
+    }
+  }
+  document.getElementById('spotifyForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = document.getElementById('spotifyUrl');
+    const parsed = parseSpotify(input.value);
+    if (!parsed) {
+      document.getElementById('spotifyMsg').textContent = 'Link inválido. Cole um link do Spotify (playlist, álbum, faixa ou artista).';
+      return;
+    }
+    settings.spotifyUrl = input.value.trim();
+    saveSettings();
+    renderSpotify(true);
+  });
+  document.getElementById('spotifyClear').addEventListener('click', () => {
+    settings.spotifyUrl = '';
+    saveSettings();
+    document.getElementById('spotifyMsg').textContent = '';
+    renderSpotify(false);
+  });
+
   // --- Init ---
   applySettings();
   renderGreeting();
@@ -1113,5 +1242,7 @@
   renderCats();
   renderCatPhotos();
   renderSuggestions();
+  renderDashboard();
+  renderSpotify();
   renderTimer();
 })();
