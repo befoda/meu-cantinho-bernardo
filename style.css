@@ -63,7 +63,6 @@ p, h1, h2, h3 { margin: 0; }
   color: #3a2830;
   letter-spacing: -0.01em;
 }
-.hero-spark { color: var(--rose); font-size: .7em; display: inline-block; animation: twinkle 2.8s ease-in-out infinite; }
 .hero-sub { margin-top: 10px; color: var(--ink-muted); font-size: 15px; max-width: 420px; line-height: 1.6; }
 .dedication {
   display: inline-flex; align-items: center; gap: 10px;
@@ -73,7 +72,6 @@ p, h1, h2, h3 { margin: 0; }
   box-shadow: var(--shadow-soft);
 }
 .dedication strong { color: var(--rose-deep); }
-.dedication-heart { color: var(--rose); font-size: 16px; display: inline-block; animation: pulse 1.8s ease-in-out infinite; }
 
 /* tabs */
 .tabs {
@@ -290,8 +288,6 @@ p, h1, h2, h3 { margin: 0; }
 
 /* animations */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
-@keyframes twinkle { 0%,100% { transform: scale(1) rotate(0deg); opacity: 1; } 50% { transform: scale(1.15) rotate(12deg); opacity: .75; } }
 @keyframes popIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* responsive */
@@ -1190,4 +1186,111 @@ body[data-theme="obsidiana-vinho"] .b3 { background: radial-gradient(circle at 5
   .area-score { width: 70px; height: 70px; }
   .area-score-inner b { font-size: 19px; }
   .area-add { flex-direction: column; }
+}
+
+/* ============================================================
+   Design pass 2026-12-13 — Linear-inspired + motion quieto
+   Contrato: Projects/Meu Cantinho - Bernardo/DESIGN.md
+   ============================================================ */
+
+@property --score {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+:root {
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --dur-fast: 160ms;
+  --dur-med: 220ms;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: rgba(var(--accent-rgb), .35); color: #fff; }
+
+:where(button, a, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+
+/* navegação: densa, previsível, sem ruído */
+.side-nav .tab {
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.side-nav .tab svg { opacity: .68; transition: opacity var(--dur-fast) var(--ease-out); }
+.side-nav .tab:hover svg,
+.side-nav .tab.active svg { opacity: 1; }
+.side-nav .tab.active { box-shadow: inset 2px 0 0 var(--rose), 0 6px 18px rgba(0,0,0,.22); }
+.side-settings { transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.side-note { color: rgba(255,255,255,.36); }
+
+/* botões: resposta tátil curta, interrompível */
+.btn-primary-soft, .btn-ghost, .btn-add, .meal-btn, .check-btn, .del-btn, .areas-rail-item {
+  transition: background var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out);
+}
+.btn-primary-soft:active, .btn-ghost:active, .btn-add:active,
+.meal-btn:active, .check-btn:active, .del-btn:active,
+.side-settings:active, .areas-rail-item:active {
+  transform: translateY(1px) scale(.985);
+}
+.btn-primary-soft, .meal-btn, .areas-rail-item { min-height: 40px; }
+.meal-btn { padding: 8px 11px; font-size: 11px; }
+
+/* cards: hairline consistente, elevação só no que responde */
+.card { border-radius: var(--radius); }
+.dash-card, .area-detail-card, .life-card {
+  transition: border-color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+.dash-card:hover { border-color: rgba(255,255,255,.14); }
+
+/* áreas: nota e progresso animam por transform/variável tipada */
+.area-score {
+  background: conic-gradient(var(--rose) calc(var(--score, 0) * 1%), rgba(255,255,255,.08) 0);
+  transition: --score 520ms var(--ease-out);
+  animation: areaScoreIn 620ms var(--ease-out) both;
+}
+.area-score::before { background: var(--blush); }
+.area-progress span {
+  width: 100%;
+  transform: scaleX(var(--val, 0));
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-out);
+  animation: areaBarIn 620ms var(--ease-out) both;
+}
+@keyframes areaScoreIn { from { --score: 0; } }
+@keyframes areaBarIn { from { transform: scaleX(0); } }
+.area-part { transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.area-part:hover { background: rgba(255,255,255,.045); border-color: rgba(255,255,255,.13); }
+.area-part .check-btn { width: 26px; height: 26px; }
+.life-shape { filter: drop-shadow(0 8px 24px rgba(var(--accent-rgb), .18)); }
+.life-label { font-size: 10.5px; }
+
+/* mobile: alvos maiores, trilho com snap */
+@media (max-width: 760px) {
+  .areas-rail { scroll-snap-type: x proximity; }
+  .areas-rail-item { min-width: 124px; scroll-snap-align: start; }
+  .meal-btn { min-height: 40px; }
+}
+@media (max-width: 560px) {
+  .card { padding: 18px 16px; }
+  .hero-title { font-size: clamp(28px, 8vw, 38px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .area-score, .area-progress span { transition: none !important; }
 }

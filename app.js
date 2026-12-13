@@ -299,17 +299,56 @@
   });
   syncDrawerA11y(false);
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.tab;
-      tabs.forEach(t => { t.classList.toggle('active', t.dataset.tab === target); t.setAttribute('aria-selected', t.dataset.tab === target ? 'true' : 'false'); });
-      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
-      syncMobileSection(tab.querySelector('.tab-label')?.textContent || target);
-      closeDrawer();
-      if (target === 'dashboard') renderDashboard();
-      if (target === 'areas') renderAreas();
-      if (target === 'spotify') renderSpotify();
+  const sideNav = document.querySelector('.side-nav');
+  if (sideNav) sideNav.setAttribute('role', 'tablist');
+  function selectTab(target, options = {}) {
+    const nextTab = tabs.find(t => t.dataset.tab === target);
+    tabs.forEach(t => {
+      const on = t.dataset.tab === target;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
+    panels.forEach(p => {
+      const on = p.id === 'panel-' + target;
+      p.classList.toggle('active', on);
+      p.hidden = !on;
+    });
+    syncMobileSection(nextTab?.querySelector('.tab-label')?.textContent || target);
+    if (options.closeDrawer !== false) closeDrawer();
+    if (options.focus && nextTab) nextTab.focus();
+    if (target === 'dashboard') renderDashboard();
+    if (target === 'areas') renderAreas();
+    if (target === 'spotify') renderSpotify();
+  }
+  tabs.forEach(tab => {
+    tab.setAttribute('role', 'tab');
+    tab.id = 'tab-' + tab.dataset.tab;
+    tab.setAttribute('aria-controls', 'panel-' + tab.dataset.tab);
+    tab.tabIndex = tab.classList.contains('active') ? 0 : -1;
+    if (tab.classList.contains('active')) tab.setAttribute('aria-current', 'page');
+    tab.addEventListener('click', () => selectTab(tab.dataset.tab));
+    tab.addEventListener('keydown', (event) => {
+      const keys = ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      const visible = tabs.filter(t => t.style.display !== 'none');
+      const list = visible.length ? visible : tabs;
+      const index = list.indexOf(tab);
+      let next = index;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % list.length;
+      if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + list.length) % list.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = list.length - 1;
+      selectTab(list[next].dataset.tab, { focus: true });
+    });
+  });
+  panels.forEach(p => {
+    p.setAttribute('role', 'tabpanel');
+    p.setAttribute('aria-labelledby', 'tab-' + p.id.replace('panel-', ''));
+    p.tabIndex = 0;
+    p.hidden = !p.classList.contains('active');
   });
   syncMobileSection(tabs.find(t => t.classList.contains('active'))?.querySelector('.tab-label')?.textContent || 'Dashboard');
 
@@ -1035,7 +1074,7 @@
           <div class="area-score-inner"><b>${score.toFixed(1)}</b><small>de 10</small></div>
         </div>
       </div>
-      <div class="area-progress"><span style="width:${score * 10}%"></span></div>
+      <div class="area-progress"><span style="--val:${(score / 10).toFixed(3)}"></span></div>
       <ul class="area-parts">${rows || '<li class="area-empty">Nenhuma parte ainda. Adicione uma abaixo.</li>'}</ul>
       <form class="area-add" id="areaAddForm" autocomplete="off">
         <input class="input" id="areaPartText" type="text" maxlength="80" placeholder="Nova parte desta área" />
@@ -1208,10 +1247,7 @@
     });
     // if current active tab hidden, go to hoje
     const activeTab = tabs.find(t => t.classList.contains('active'));
-    if (activeTab && activeTab.style.display === 'none') {
-      tabs.forEach(t => { const on = t.dataset.tab === 'hoje'; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true':'false'); });
-      panels.forEach(p => p.classList.toggle('active', p.id === 'panel-hoje'));
-    }
+    if (activeTab && activeTab.style.display === 'none') selectTab('hoje', { closeDrawer: false });
   }
 
   function syncSettingsUI() {
