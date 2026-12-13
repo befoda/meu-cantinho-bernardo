@@ -24,12 +24,23 @@
     { id: uid(), icon: '🧘', text: 'Um momento pra mim', done: false }
   ];
 
-  const DEFAULT_CATS = [
-    { id: uid(), icon: '🍽️', text: 'Colocar ração', done: false },
-    { id: uid(), icon: '💧', text: 'Trocar a água', done: false },
-    { id: uid(), icon: '🧼', text: 'Limpar a caixinha de areia', done: false },
-    { id: uid(), icon: '🧸', text: 'Brincar / carinho', done: false },
-    { id: uid(), icon: '💊', text: 'Remédio / antipulgas (se tiver)', done: false }
+  const TRAIN_GOAL = 3;
+  const TRAIN_LEVEL_XP = 100;
+  const TRAIN_BADGES = [
+    { id: 'first', title: 'Primeiro treino', desc: '1 sessão registrada' },
+    { id: 'ten', title: 'Dez treinos', desc: '10 sessões no total' },
+    { id: 'streak3', title: 'Três dias seguidos', desc: 'Sequência de 3 dias' },
+    { id: 'week3', title: 'Semana em dia', desc: '3 treinos na semana' },
+    { id: 'level5', title: 'Nível 5', desc: 'Alcance o nível 5' },
+    { id: 'variety', title: 'Variedade', desc: '3 modalidades diferentes' }
+  ];
+  const DEFAULT_LIFE_AREAS = [
+    { id: 'estudos', name: 'Estudos', value: 5 },
+    { id: 'trabalho', name: 'Trabalho', value: 5 },
+    { id: 'corpo', name: 'Corpo', value: 5 },
+    { id: 'financas', name: 'Finanças', value: 5 },
+    { id: 'familia', name: 'Família', value: 5 },
+    { id: 'mente', name: 'Mente', value: 5 }
   ];
 
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
@@ -62,7 +73,7 @@
 
   function freshState() {
     return {
-      version: 2,
+      version: 3,
       today: { date: todayKey(), items: [
         { id: uid(), text: 'Definir minhas 3 prioridades', done: false },
         { id: uid(), text: 'Beber água ao longo do dia', done: false }
@@ -70,7 +81,8 @@
       water: { date: todayKey(), cups: 0 },
       week: { start: weekStartKey(), selected: (new Date().getDay() === 0 ? 6 : new Date().getDay() - 1), days: Array.from({length:7}, () => []) },
       care: { date: todayKey(), items: DEFAULT_CARE.map(x => ({...x, id: uid()})), cycles: 0, lastCycleDate: null },
-      cats: { date: todayKey(), items: DEFAULT_CATS.map(x => ({...x, id: uid()})), photos: [] },
+      training: { sessions: [], badges: [] },
+      life: { areas: DEFAULT_LIFE_AREAS.map(a => ({...a})), updated: null },
       notes: '',
       energy: { date: todayKey(), level: 'media' },
       calendar: { month: todayKey().slice(0,7), selected: todayKey(), byDate: {} },
@@ -94,13 +106,6 @@
       state.care.date = todayKey();
       state.care.items = state.care.items.map(i => ({...i, done: false}));
     }
-    if (!state.cats) {
-      state.cats = { date: todayKey(), items: DEFAULT_CATS.map(x => ({...x, id: uid()})), photos: [] };
-    }
-    if (state.cats.date !== todayKey()) {
-      state.cats.date = todayKey();
-      state.cats.items = (state.cats.items || []).map(i => ({...i, done: false}));
-    }
     // reset week if new week
     const ws = weekStartKey();
     if (state.week.start !== ws) {
@@ -114,8 +119,6 @@
     if (!Array.isArray(state.care.items)) state.care.items = DEFAULT_CARE.map(x => ({...x, id: uid()}));
     if (typeof state.care.cycles !== 'number') state.care.cycles = 0;
     if (typeof state.notes !== 'string') state.notes = '';
-    if (!Array.isArray(state.cats.items)) state.cats.items = DEFAULT_CATS.map(x => ({...x, id: uid()}));
-    if (!Array.isArray(state.cats.photos)) state.cats.photos = [];
     if (!state.energy || state.energy.date !== todayKey()) state.energy = { date: todayKey(), level: (state.energy && state.energy.level) || 'media' };
     if (!['baixa','media','alta'].includes(state.energy.level)) state.energy.level = 'media';
     if (!state.ui) state.ui = { showAllTasks: false, lastVisit: todayKey() };
@@ -125,6 +128,20 @@
     if (typeof state.calendar.month !== 'string' || !/^\d{4}-\d{2}$/.test(state.calendar.month)) state.calendar.month = todayKey().slice(0,7);
     if (typeof state.calendar.selected !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(state.calendar.selected)) state.calendar.selected = todayKey();
     if (!Array.isArray(state.suggestions)) state.suggestions = [];
+    if (!state.training || typeof state.training !== 'object') state.training = { sessions: [], badges: [] };
+    if (!Array.isArray(state.training.sessions)) state.training.sessions = [];
+    if (!Array.isArray(state.training.badges)) state.training.badges = [];
+    if (!state.life || typeof state.life !== 'object') state.life = { areas: DEFAULT_LIFE_AREAS.map(a => ({...a})), updated: null };
+    if (!Array.isArray(state.life.areas) || state.life.areas.length !== DEFAULT_LIFE_AREAS.length) {
+      state.life.areas = DEFAULT_LIFE_AREAS.map(a => ({...a}));
+    } else {
+      state.life.areas = state.life.areas.map((a, i) => ({
+        id: a.id || DEFAULT_LIFE_AREAS[i].id,
+        name: a.name || DEFAULT_LIFE_AREAS[i].name,
+        value: Math.max(0, Math.min(10, Number(a.value) || 0))
+      }));
+    }
+    if (typeof state.life.updated !== 'string') state.life.updated = null;
     save();
   }
 
@@ -664,127 +681,173 @@
     }, 400);
   });
 
-  // --- Cats ---
-  const catList = document.getElementById('catList');
-  function renderCats() {
-    const items = state.cats.items;
-    const total = items.length;
-    const done = items.filter(i=>i.done).length;
-    const pct = total === 0 ? 0 : Math.round((done/total)*100);
-    document.getElementById('catCount').textContent = `${done}/${total}`;
-    document.getElementById('catFill').style.width = pct + '%';
-    document.getElementById('catPercent').textContent = pct + '%';
-    if (items.length === 0) {
-      catList.innerHTML = '<li class="empty-state">Adicione um cuidado para os gatinhos.</li>';
-    } else {
-      catList.innerHTML = items.map(item => `
-        <li class="care-item ${item.done ? 'done' : ''}" data-id="${item.id}">
-          <button class="check-btn" data-action="toggle" aria-label="${item.done ? 'Desmarcar' : 'Concluir'}">${item.done ? '✓' : ''}</button>
-          <span class="care-icon" aria-hidden="true">${esc(item.icon || '🐱')}</span>
-          <span class="todo-text">${esc(item.text)}</span>
-          <button class="del-btn" data-action="delete" aria-label="Remover">×</button>
-        </li>`).join('');
-    }
+  // --- Training ---
+  function trainXp(minutes, intensity) {
+    const bonus = intensity === 'forte' ? 15 : intensity === 'leve' ? 5 : 10;
+    return 10 + Math.round(minutes / 2) + bonus;
   }
-  catList.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action]');
-    if (!btn) return;
-    const li = btn.closest('[data-id]');
-    const id = li.dataset.id;
-    const item = state.cats.items.find(i => i.id === id);
-    if (!item) return;
-    if (btn.dataset.action === 'toggle') item.done = !item.done;
-    if (btn.dataset.action === 'delete') state.cats.items = state.cats.items.filter(i => i.id !== id);
-    save(); renderCats();
-  });
-  document.getElementById('catForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = document.getElementById('catInput');
-    const text = input.value.trim();
-    if (!text) return;
-    state.cats.items.push({ id: uid(), icon: '🐱', text, done: false });
-    input.value = ''; save(); renderCats();
-  });
+  function trainTotalXp() {
+    return state.training.sessions.reduce((sum, s) => sum + (Number(s.xp) || 0), 0);
+  }
+  function trainLevel(total) { return Math.floor(total / TRAIN_LEVEL_XP) + 1; }
+  function trainWeekCount() {
+    const start = weekStartKey();
+    const today = todayKey();
+    return state.training.sessions.filter(s => s.date >= start && s.date <= today).length;
+  }
+  function trainStreak() {
+    const days = new Set(state.training.sessions.map(s => s.date));
+    const d = new Date();
+    const key = (x) => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+    if (!days.has(key(d))) d.setDate(d.getDate() - 1);
+    let count = 0;
+    while (days.has(key(d))) { count++; d.setDate(d.getDate() - 1); }
+    return count;
+  }
+  function unlockBadges(total, level, streak, weekCount) {
+    const unlocked = new Set(state.training.badges);
+    const types = new Set(state.training.sessions.map(s => s.type));
+    if (state.training.sessions.length >= 1) unlocked.add('first');
+    if (state.training.sessions.length >= 10) unlocked.add('ten');
+    if (streak >= 3) unlocked.add('streak3');
+    if (weekCount >= 3) unlocked.add('week3');
+    if (level >= 5) unlocked.add('level5');
+    if (types.size >= 3) unlocked.add('variety');
+    state.training.badges = Array.from(unlocked);
+    return unlocked;
+  }
+  function renderTraining() {
+    const history = document.getElementById('trainHistory');
+    if (!history) return;
+    const total = trainTotalXp();
+    const level = trainLevel(total);
+    const progress = total % TRAIN_LEVEL_XP;
+    const streak = trainStreak();
+    const week = trainWeekCount();
+    const unlocked = unlockBadges(total, level, streak, week);
 
-  // --- Cat photos ---
-  const catPhotos = document.getElementById('catPhotos');
-  const catPhotoHint = document.getElementById('catPhotoHint');
-  function renderCatPhotos() {
-    const photos = state.cats.photos || [];
-    if (photos.length === 0) {
-      catPhotos.innerHTML = '<div class="photo-empty">Nenhuma foto ainda. Toque em “+ Foto” para guardar um registro.</div>';
-      catPhotoHint.textContent = '';
-      return;
-    }
-    catPhotos.innerHTML = photos.map(p => `
-      <div class="photo-card" data-pid="${p.id}">
-        <img src="${p.data}" alt="Foto de gatinho" loading="lazy" />
-        <button class="photo-del" data-action="del-photo" aria-label="Remover foto">×</button>
+    document.getElementById('trainLevel').textContent = `Nível ${level}`;
+    document.getElementById('trainXp').textContent = total;
+    document.getElementById('trainStreak').textContent = streak;
+    document.getElementById('trainWeek').innerHTML = `${week}<span>/${TRAIN_GOAL}</span>`;
+    document.getElementById('trainXpBar').style.width = progress + '%';
+    document.getElementById('trainWeekBar').style.width = Math.min(100, week / TRAIN_GOAL * 100) + '%';
+    document.getElementById('trainNext').textContent = `${TRAIN_LEVEL_XP - progress} XP para o nível ${level + 1}`;
+    document.getElementById('trainBadgeCount').textContent = `${unlocked.size}/${TRAIN_BADGES.length}`;
+    document.getElementById('trainBadges').innerHTML = TRAIN_BADGES.map(b => `
+      <div class="badge ${unlocked.has(b.id) ? 'on' : ''}">
+        <b>${b.title}</b><small>${b.desc}</small>
       </div>`).join('');
-    catPhotoHint.textContent = photos.length === 1 ? '1 foto salva neste aparelho.' : photos.length + ' fotos salvas neste aparelho.';
+
+    const sessions = [...state.training.sessions]
+      .sort((a, b) => (b.date + String(b.created || '')).localeCompare(a.date + String(a.created || '')))
+      .slice(0, 6);
+    history.innerHTML = sessions.length ? sessions.map(s => `
+      <li data-id="${s.id}">
+        <span class="train-history-date">${shortDate(s.date)}</span>
+        <span class="train-history-main"><b>${esc(s.type)}</b><small>${s.minutes} min · ${s.intensity}</small></span>
+        <span class="train-history-xp">+${s.xp} XP</span>
+        <button class="del-btn" data-action="del-train" aria-label="Remover treino">×</button>
+      </li>`).join('') : '<li class="empty-state">Nenhum treino registrado ainda. Comece pelo de hoje.</li>';
+    save();
   }
-  function readPhotoFile(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error('read'));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('img'));
-        img.onload = () => {
-          const max = 900;
-          let w = img.width, h = img.height;
-          if (w > max || h > max) {
-            if (w > h) { h = Math.round(h * max / w); w = max; }
-            else { w = Math.round(w * max / h); h = max; }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#fff';
-          ctx.fillRect(0,0,w,h);
-          ctx.drawImage(img, 0, 0, w, h);
-          let data = canvas.toDataURL('image/jpeg', 0.82);
-          resolve(data);
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+  const trainForm = document.getElementById('trainForm');
+  if (trainForm) {
+    const trainDate = document.getElementById('trainDate');
+    trainDate.value = todayKey();
+    trainDate.max = todayKey();
+    trainForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const type = document.getElementById('trainType').value;
+      const minutes = Number(document.getElementById('trainMinutes').value);
+      const intensity = document.getElementById('trainIntensity').value;
+      const date = trainDate.value || todayKey();
+      const msg = document.getElementById('trainMsg');
+      if (!minutes || minutes < 5 || minutes > 300) { msg.textContent = 'Informe uma duração entre 5 e 300 minutos.'; return; }
+      if (date > todayKey()) { msg.textContent = 'A data não pode ser no futuro.'; return; }
+      const xp = trainXp(minutes, intensity);
+      state.training.sessions.push({ id: uid(), date, type, minutes, intensity, xp, created: Date.now() });
+      save();
+      renderTraining();
+      document.getElementById('trainMinutes').value = '';
+      msg.textContent = `+${xp} XP registrado. ${trainStreak()} dia${trainStreak() === 1 ? '' : 's'} seguido${trainStreak() === 1 ? '' : 's'}.`;
+    });
+    document.getElementById('trainHistory').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action="del-train"]');
+      if (!btn) return;
+      const li = btn.closest('[data-id]');
+      if (!li || !confirm('Remover este treino?')) return;
+      state.training.sessions = state.training.sessions.filter(s => s.id !== li.dataset.id);
+      save(); renderTraining();
     });
   }
-  document.getElementById('catPhotoInput').addEventListener('change', async (e) => {
-    const files = Array.from(e.target.files || []);
-    if (!files.length) return;
-    catPhotoHint.textContent = 'Salvando foto...';
-    for (const file of files) {
-      try {
-        const data = await readPhotoFile(file);
-        state.cats.photos.unshift({ id: uid(), data, added: todayKey() });
-      } catch (err) {
-        console.warn('foto nao carregou', err);
-      }
-    }
-    // keep storage reasonable (max 24 photos)
-    if (state.cats.photos.length > 24) state.cats.photos = state.cats.photos.slice(0, 24);
-    try { save(); } catch (err) {
-      // storage full: drop oldest photos until it fits
-      while (state.cats.photos.length > 1) {
-        state.cats.photos.pop();
-        try { save(); break; } catch(e2) { /* keep trimming */ }
-      }
-      catPhotoHint.textContent = 'Memória cheia: algumas fotos antigas podem não caber.';
-    }
-    e.target.value = '';
-    renderCatPhotos();
+
+  // --- Life areas ---
+  function lifePoint(r, i, cx, cy) {
+    const angle = -Math.PI / 2 + i * Math.PI / 3;
+    return { x: cx + r * Math.cos(angle), y: cy + r * Math.sin(angle) };
+  }
+  function hexPoints(values, R, cx, cy) {
+    return values.map((v, i) => { const p = lifePoint(R * v / 10, i, cx, cy); return `${p.x.toFixed(1)},${p.y.toFixed(1)}`; }).join(' ');
+  }
+  function renderLife() {
+    const svg = document.getElementById('lifeHex');
+    if (!svg) return;
+    const areas = state.life.areas;
+    const cx = 160, cy = 150, R = 98;
+    const rings = [0.2, 0.4, 0.6, 0.8, 1].map(f => `<polygon class="life-grid-line" points="${hexPoints(areas.map(() => 10 * f), R, cx, cy)}" />`).join('');
+    const axes = areas.map((_, i) => { const p = lifePoint(R, i, cx, cy); return `<line class="life-axis" x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" />`; }).join('');
+    const shape = `<polygon class="life-shape" points="${hexPoints(areas.map(a => Number(a.value) || 0), R, cx, cy)}" />`;
+    const dots = areas.map((a, i) => { const p = lifePoint(R * (Number(a.value) || 0) / 10, i, cx, cy); return `<circle class="life-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" />`; }).join('');
+    const labels = areas.map((a, i) => {
+      const p = lifePoint(R + 24, i, cx, cy);
+      const anchor = p.x > cx + 10 ? 'start' : p.x < cx - 10 ? 'end' : 'middle';
+      const dy = p.y < cy ? -4 : 12;
+      return `<text class="life-label" x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="${anchor}">${esc(a.name)}</text>`;
+    }).join('');
+    svg.innerHTML = rings + axes + shape + dots + labels;
+    document.getElementById('lifeLegend').innerHTML = areas.map(a => `<li><span>${esc(a.name)}</span><b>${a.value}</b></li>`).join('');
+    const avg = areas.reduce((sum, a) => sum + (Number(a.value) || 0), 0) / areas.length;
+    document.getElementById('lifeUpdated').textContent = state.life.updated
+      ? `Último check-in: ${shortDate(state.life.updated)} · média ${avg.toFixed(1)}`
+      : 'Faça seu primeiro check-in para acompanhar suas áreas.';
+  }
+  function openLife() {
+    const wrap = document.getElementById('lifeInputs');
+    wrap.innerHTML = state.life.areas.map(a => `
+      <div class="life-slider-row">
+        <label for="life-${a.id}">${esc(a.name)}</label>
+        <output id="life-out-${a.id}">${a.value}</output>
+        <input id="life-${a.id}" type="range" min="0" max="10" step="1" value="${a.value}" data-id="${a.id}" />
+      </div>`).join('');
+    wrap.querySelectorAll('input[type="range"]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        const out = document.getElementById('life-out-' + inp.dataset.id);
+        if (out) out.textContent = inp.value;
+      });
+    });
+    const ov = document.getElementById('lifeOverlay');
+    ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false');
+  }
+  function closeLife() {
+    const ov = document.getElementById('lifeOverlay');
+    if (!ov) return;
+    ov.classList.remove('open');
+    ov.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('lifeEditBtn').addEventListener('click', openLife);
+  document.getElementById('lifeCloseBtn').addEventListener('click', closeLife);
+  document.getElementById('lifeOverlay').addEventListener('click', (e) => { if (e.target.id === 'lifeOverlay') closeLife(); });
+  document.getElementById('lifeSaveBtn').addEventListener('click', () => {
+    document.querySelectorAll('#lifeInputs input[type="range"]').forEach(inp => {
+      const area = state.life.areas.find(a => a.id === inp.dataset.id);
+      if (area) area.value = Number(inp.value);
+    });
+    state.life.updated = todayKey();
+    save(); renderLife(); closeLife();
   });
-  catPhotos.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-action="del-photo"]');
-    if (!btn) return;
-    const card = btn.closest('[data-pid]');
-    if (!card) return;
-    if (!confirm('Remover esta foto?')) return;
-    state.cats.photos = state.cats.photos.filter(p => p.id !== card.dataset.pid);
-    save(); renderCatPhotos();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLife(); });
 
   // --- PWA install ---
   let deferredPrompt = null;
@@ -827,14 +890,14 @@
   // --- Settings / personalization ---
   const SETTINGS_KEY = 'meu-cantinho-bernardo-settings-v1';
   const DEFAULT_SETTINGS = {
-    v: 2,
+    v: 3,
     name: '',
     theme: 'obsidiana',
     font: 'normal',
     reading: false,
     reduceMotion: null, // null = follow system
     contrast: false,
-    tabs: { dashboard: true, hoje: true, semana: true, autocuidado: true, notas: true, gatos: true, sugestoes: true, spotify: true },
+    tabs: { dashboard: true, hoje: true, semana: true, autocuidado: true, notas: true, treino: true, sugestoes: true, spotify: true },
     spotifyUrl: ''
   };
   function loadSettings() {
@@ -844,12 +907,12 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') throw new Error('bad');
       const merged = { ...DEFAULT_SETTINGS, ...parsed, tabs: { ...DEFAULT_SETTINGS.tabs, ...(parsed.tabs || {}) } };
-      if (!parsed.v || parsed.v < 2) {
-        if (merged.theme === 'verde') merged.theme = 'obsidiana';
-        merged.v = 2;
+      if (!parsed.v || parsed.v < 3) {
+        if (['verde', 'noite'].includes(merged.theme)) merged.theme = 'obsidiana';
+        merged.v = 3;
         try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged)); } catch(e) { /* ignore */ }
       }
-      if (!['obsidiana','rose','lavanda','pessego','verde','noite'].includes(merged.theme)) merged.theme = 'obsidiana';
+      if (!['obsidiana','obsidiana-aco','obsidiana-cobre','obsidiana-vinho'].includes(merged.theme)) merged.theme = 'obsidiana';
       if (typeof merged.spotifyUrl !== 'string') merged.spotifyUrl = '';
       if (!['normal','grande','maior'].includes(merged.font)) merged.font = 'normal';
       merged.tabs.hoje = true; // always visible
@@ -882,7 +945,7 @@
     if (footer) footer.textContent = `Meu Cantinho · ${name}`;
 
     // tabs visibility
-    const tabKeys = ['dashboard','semana','autocuidado','notas','gatos','sugestoes','spotify'];
+    const tabKeys = ['dashboard','semana','autocuidado','notas','treino','sugestoes','spotify'];
     let visibleCount = 1; // hoje
     tabKeys.forEach(k => { if (settings.tabs[k]) visibleCount++; });
     if (visibleCount === 0) settings.tabs.hoje = true;
@@ -953,7 +1016,7 @@
       if (key === 'hoje') { cb.checked = true; return; }
       settings.tabs[key] = !!cb.checked;
       // ensure at least one tab visible besides hoje is not required, but hoje always on
-      const any = ['semana','autocuidado','notas','gatos'].some(k => settings.tabs[k]);
+      const any = ['semana','autocuidado','notas','treino'].some(k => settings.tabs[k]);
       // if none selected, keep hoje (already forced) — that's fine
       saveSettings(); applySettings();
     });
@@ -1172,6 +1235,7 @@
         <span>${DAY_SHORT[(i+1)%7]}</span><b>${dateForWeekIndex(i).getDate()}</b><i></i>
       </div>`;
     }).join('');
+    renderLife();
   }
 
   // --- Spotify ---
@@ -1244,8 +1308,7 @@
   renderWeek();
   renderCalendar();
   renderCare();
-  renderCats();
-  renderCatPhotos();
+  renderTraining();
   renderSuggestions();
   renderDashboard();
   renderSpotify();
