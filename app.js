@@ -1385,6 +1385,23 @@
     }
   });
 
+  document.getElementById('exportTrainBtn').addEventListener('click', () => {
+    try {
+      const payload = {
+        app: 'meu-cantinho',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        sessions: state.training.sessions,
+        badges: state.training.badges
+      };
+      const name = (settings.name || 'meu-cantinho').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'meu-cantinho';
+      downloadBlob(`${name}-treino-para-thailane-${todayKey()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+      setSettingsMsg('Treino exportado. Me envie esse arquivo para colocar no site da Thailane.');
+    } catch (err) {
+      setSettingsMsg('Não consegui exportar o treino agora.');
+    }
+  });
+
   document.getElementById('importInput').addEventListener('change', async (e) => {
     const file = e.target.files && e.target.files[0];
     e.target.value = '';
