@@ -827,7 +827,7 @@
   // --- Settings / personalization ---
   const SETTINGS_KEY = 'meu-cantinho-bernardo-settings-v1';
   const DEFAULT_SETTINGS = {
-    v: 1,
+    v: 2,
     name: '',
     theme: 'obsidiana',
     font: 'normal',
@@ -844,6 +844,11 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== 'object') throw new Error('bad');
       const merged = { ...DEFAULT_SETTINGS, ...parsed, tabs: { ...DEFAULT_SETTINGS.tabs, ...(parsed.tabs || {}) } };
+      if (!parsed.v || parsed.v < 2) {
+        if (merged.theme === 'verde') merged.theme = 'obsidiana';
+        merged.v = 2;
+        try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged)); } catch(e) { /* ignore */ }
+      }
       if (!['obsidiana','rose','lavanda','pessego','verde','noite'].includes(merged.theme)) merged.theme = 'obsidiana';
       if (typeof merged.spotifyUrl !== 'string') merged.spotifyUrl = '';
       if (!['normal','grande','maior'].includes(merged.font)) merged.font = 'normal';
