@@ -34,14 +34,42 @@
     { id: 'level5', title: 'Nível 5', desc: 'Alcance o nível 5' },
     { id: 'variety', title: 'Variedade', desc: '3 modalidades diferentes' }
   ];
-  const DEFAULT_LIFE_AREAS = [
-    { id: 'estudos', name: 'Estudos', value: 5 },
-    { id: 'trabalho', name: 'Trabalho', value: 5 },
-    { id: 'corpo', name: 'Corpo', value: 5 },
-    { id: 'financas', name: 'Finanças', value: 5 },
-    { id: 'familia', name: 'Família', value: 5 },
-    { id: 'mente', name: 'Mente', value: 5 }
+  const DEFAULT_AREAS = [
+    { id: 'estudos', name: 'Estudos', parts: [
+      { id: 'est-revisar', text: 'Revisar conteúdo', type: 'check' },
+      { id: 'est-flashcards', text: 'Fazer flashcards', type: 'check' },
+      { id: 'est-ler', text: 'Ler material', type: 'check' },
+      { id: 'est-aula', text: 'Assistir aula', type: 'check' }
+    ]},
+    { id: 'trabalho', name: 'Trabalho', parts: [
+      { id: 'tra-demandas', text: 'Fechar demandas do escritório', type: 'check' },
+      { id: 'tra-futsal', text: 'Preparar treino do futsal', type: 'check' },
+      { id: 'tra-registro', text: 'Registrar relatório/presença', type: 'check' }
+    ]},
+    { id: 'corpo', name: 'Corpo', parts: [
+      { id: 'cor-treino', text: 'Treinar 3x', type: 'training', target: 3 },
+      { id: 'cor-alimentacao', text: 'Alimentação saudável', type: 'nutrition', target: 5 },
+      { id: 'cor-sono', text: 'Dormir 7h+', type: 'check' },
+      { id: 'cor-mobilidade', text: 'Alongar / mobilidade', type: 'check' }
+    ]},
+    { id: 'financas', name: 'Finanças', parts: [
+      { id: 'fin-gastos', text: 'Registrar gastos', type: 'check' },
+      { id: 'fin-orcamento', text: 'Revisar orçamento', type: 'check' },
+      { id: 'fin-impulso', text: 'Evitar gasto por impulso', type: 'check' }
+    ]},
+    { id: 'familia', name: 'Família', parts: [
+      { id: 'fam-mavie', text: 'Tempo com Mavie', type: 'check' },
+      { id: 'fam-conversa', text: 'Conversa com família', type: 'check' },
+      { id: 'fam-casa', text: 'Ajudar em casa', type: 'check' }
+    ]},
+    { id: 'mente', name: 'Mente', parts: [
+      { id: 'men-tela', text: 'Pausa sem tela', type: 'check' },
+      { id: 'men-escrita', text: 'Escrita / journaling', type: 'check' },
+      { id: 'men-leitura', text: 'Leitura prazerosa', type: 'check' },
+      { id: 'men-respirar', text: 'Respirar / meditar', type: 'check' }
+    ]}
   ];
+  const DEFAULT_MEALS = ['Café', 'Almoço', 'Janta'];
 
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
   function todayKey() {
@@ -71,9 +99,94 @@
   }
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
+  function cloneDefaultAreas() {
+    return DEFAULT_AREAS.map(a => ({ id: a.id, name: a.name, parts: a.parts.map(p => ({...p})) }));
+  }
+  function normalizePart(part, fallback) {
+    const source = part || {};
+    const def = fallback || {};
+    const type = ['check','training','nutrition'].includes(source.type) ? source.type : (def.type || 'check');
+    const out = {
+      id: source.id || def.id || uid(),
+      text: String(source.text || def.text || 'Parte'),
+      type
+    };
+    if (type === 'check') out.done = !!source.done;
+    if (type === 'training') out.target = Math.max(1, Number(source.target) || Number(def.target) || 3);
+    if (type === 'nutrition') out.target = Math.max(1, Number(source.target) || Number(def.target) || 5);
+    return out;
+  }
+  function normalizeAreas(raw) {
+    const list = Array.isArray(raw) ? raw : [];
+    return DEFAULT_AREAS.map((def, i) => {
+      const old = list.find(a => a && a.id === def.id) || list[i] || {};
+      const parts = Array.isArray(old.parts) && old.parts.length
+        ? old.parts.map((p, j) => normalizePart(p, def.parts[j]))
+        : def.parts.map(p => ({...p}));
+      def.parts.filter(p => p.type !== 'check').forEach(auto => {
+        if (!parts.some(p => p.type === auto.type)) parts.push({...auto});
+      });
+      return {
+        id: def.id,
+        name: old.name || def.name,
+        parts,
+        legacyValue: Number.isFinite(Number(old.value)) ? Number(old.value) : undefined
+      };
+    });
+  }
+  function ensureAreaWeek(doReset) {
+    const ws = weekStartKey();
+    if (state.life.week === ws) return false;
+    state.life.week = ws;
+    if (doReset !== false) {
+      state.life.areas.forEach(area => area.parts.forEach(part => {
+        if (part.type === 'check') part.done = false;
+      }));
+    }
+    return true;
+  }
+  function todayMeals() {
+    const meals = state.nutrition.byDate[todayKey()];
+    return Array.isArray(meals) && meals.length === 3 ? meals : [false, false, false];
+  }
+  function toggleMeal(index) {
+    const key = todayKey();
+    const meals = todayMeals().slice();
+    meals[index] = !meals[index];
+    state.nutrition.byDate[key] = meals;
+    save();
+  }
+  function nutritionWeekDays() {
+    const start = weekStartKey();
+    const today = todayKey();
+    let count = 0;
+    Object.keys(state.nutrition.byDate || {}).forEach(date => {
+      if (date < start || date > today) return;
+      const meals = state.nutrition.byDate[date];
+      if (Array.isArray(meals) && meals.filter(Boolean).length >= 2) count++;
+    });
+    return count;
+  }
+  function areaPartProgress(part) {
+    if (!part) return 0;
+    if (part.type === 'training') return Math.min(trainWeekCount() / (Number(part.target) || 3), 1);
+    if (part.type === 'nutrition') return Math.min(nutritionWeekDays() / (Number(part.target) || 5), 1);
+    return part.done ? 1 : 0;
+  }
+  function areaScore(area) {
+    if (!area || !Array.isArray(area.parts) || !area.parts.length) return 0;
+    const sum = area.parts.reduce((total, part) => total + areaPartProgress(part), 0);
+    return Math.round((sum / area.parts.length) * 100) / 10;
+  }
+  function overallAreaScore() {
+    const areas = state.life.areas || [];
+    if (!areas.length) return 0;
+    return Math.round((areas.reduce((sum, area) => sum + areaScore(area), 0) / areas.length) * 10) / 10;
+  }
+
   function freshState() {
     return {
-      version: 3,
+      version: 4,
       today: { date: todayKey(), items: [
         { id: uid(), text: 'Definir minhas 3 prioridades', done: false },
         { id: uid(), text: 'Beber água ao longo do dia', done: false }
@@ -82,7 +195,8 @@
       week: { start: weekStartKey(), selected: (new Date().getDay() === 0 ? 6 : new Date().getDay() - 1), days: Array.from({length:7}, () => []) },
       care: { date: todayKey(), items: DEFAULT_CARE.map(x => ({...x, id: uid()})), cycles: 0, lastCycleDate: null },
       training: { sessions: [], badges: [] },
-      life: { areas: DEFAULT_LIFE_AREAS.map(a => ({...a})), updated: null },
+      life: { week: weekStartKey(), selected: 'estudos', areas: cloneDefaultAreas(), updated: null },
+      nutrition: { byDate: {} },
       notes: '',
       energy: { date: todayKey(), level: 'media' },
       calendar: { month: todayKey().slice(0,7), selected: todayKey(), byDate: {} },
@@ -95,6 +209,7 @@
   migrate();
 
   function migrate() {
+    if (state.version !== 4) state.version = 4;
     // reset daily items if day changed
     if (state.today.date !== todayKey()) {
       state.today = { date: todayKey(), items: state.today.items.map(i => ({...i, done: false})) };
@@ -131,32 +246,72 @@
     if (!state.training || typeof state.training !== 'object') state.training = { sessions: [], badges: [] };
     if (!Array.isArray(state.training.sessions)) state.training.sessions = [];
     if (!Array.isArray(state.training.badges)) state.training.badges = [];
-    if (!state.life || typeof state.life !== 'object') state.life = { areas: DEFAULT_LIFE_AREAS.map(a => ({...a})), updated: null };
-    if (!Array.isArray(state.life.areas) || state.life.areas.length !== DEFAULT_LIFE_AREAS.length) {
-      state.life.areas = DEFAULT_LIFE_AREAS.map(a => ({...a}));
-    } else {
-      state.life.areas = state.life.areas.map((a, i) => ({
-        id: a.id || DEFAULT_LIFE_AREAS[i].id,
-        name: a.name || DEFAULT_LIFE_AREAS[i].name,
-        value: Math.max(0, Math.min(10, Number(a.value) || 0))
-      }));
+    if (!state.life || typeof state.life !== 'object') {
+      state.life = { week: weekStartKey(), selected: 'estudos', areas: cloneDefaultAreas(), updated: null };
     }
+    if (typeof state.life.week !== 'string') state.life.week = weekStartKey();
+    state.life.areas = normalizeAreas(state.life.areas);
+    if (!DEFAULT_AREAS.some(a => a.id === state.life.selected)) state.life.selected = 'estudos';
     if (typeof state.life.updated !== 'string') state.life.updated = null;
+    if (!state.nutrition || typeof state.nutrition !== 'object') state.nutrition = { byDate: {} };
+    if (!state.nutrition.byDate || typeof state.nutrition.byDate !== 'object') state.nutrition.byDate = {};
+    ensureAreaWeek(true);
     save();
   }
 
   // --- Tabs ---
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const panels = Array.from(document.querySelectorAll('.panel'));
+  const sidebarEl = document.getElementById('sidebar');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const menuBtn = document.getElementById('menuBtn');
+
+  function mobileNav() {
+    try { return window.matchMedia('(max-width: 900px)').matches; } catch { return false; }
+  }
+  function syncDrawerA11y(open) {
+    if (!sidebarEl) return;
+    sidebarEl.setAttribute('aria-hidden', mobileNav() && !open ? 'true' : 'false');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function openDrawer() {
+    document.body.classList.add('drawer-open');
+    syncDrawerA11y(true);
+  }
+  function closeDrawer() {
+    document.body.classList.remove('drawer-open');
+    syncDrawerA11y(false);
+  }
+  function toggleDrawer() {
+    if (document.body.classList.contains('drawer-open')) closeDrawer(); else openDrawer();
+  }
+  function syncMobileSection(label) {
+    const el = document.getElementById('mobileSection');
+    if (el && label) el.textContent = label.trim();
+  }
+  if (menuBtn) menuBtn.addEventListener('click', toggleDrawer);
+  if (drawerOverlay) drawerOverlay.addEventListener('click', closeDrawer);
+  const mobileSettingsBtn = document.getElementById('mobileSettingsBtn');
+  if (mobileSettingsBtn) mobileSettingsBtn.addEventListener('click', () => { closeDrawer(); openSettings(); });
+  window.addEventListener('resize', () => {
+    if (!mobileNav()) closeDrawer();
+    else syncDrawerA11y(document.body.classList.contains('drawer-open'));
+  });
+  syncDrawerA11y(false);
+
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const target = tab.dataset.tab;
       tabs.forEach(t => { t.classList.toggle('active', t.dataset.tab === target); t.setAttribute('aria-selected', t.dataset.tab === target ? 'true' : 'false'); });
       panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
+      syncMobileSection(tab.querySelector('.tab-label')?.textContent || target);
+      closeDrawer();
       if (target === 'dashboard') renderDashboard();
+      if (target === 'areas') renderAreas();
       if (target === 'spotify') renderSpotify();
     });
   });
+  syncMobileSection(tabs.find(t => t.classList.contains('active'))?.querySelector('.tab-label')?.textContent || 'Dashboard');
 
   document.querySelectorAll('[data-goto]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -769,6 +924,7 @@
       state.training.sessions.push({ id: uid(), date, type, minutes, intensity, xp, created: Date.now() });
       save();
       renderTraining();
+      renderAreas(); renderLife();
       document.getElementById('trainMinutes').value = '';
       msg.textContent = `+${xp} XP registrado. ${trainStreak()} dia${trainStreak() === 1 ? '' : 's'} seguido${trainStreak() === 1 ? '' : 's'}.`;
     });
@@ -778,7 +934,7 @@
       const li = btn.closest('[data-id]');
       if (!li || !confirm('Remover este treino?')) return;
       state.training.sessions = state.training.sessions.filter(s => s.id !== li.dataset.id);
-      save(); renderTraining();
+      save(); renderTraining(); renderAreas(); renderLife();
     });
   }
 
@@ -794,11 +950,12 @@
     const svg = document.getElementById('lifeHex');
     if (!svg) return;
     const areas = state.life.areas;
+    const scores = areas.map(a => areaScore(a));
     const cx = 160, cy = 150, R = 98;
     const rings = [0.2, 0.4, 0.6, 0.8, 1].map(f => `<polygon class="life-grid-line" points="${hexPoints(areas.map(() => 10 * f), R, cx, cy)}" />`).join('');
     const axes = areas.map((_, i) => { const p = lifePoint(R, i, cx, cy); return `<line class="life-axis" x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" />`; }).join('');
-    const shape = `<polygon class="life-shape" points="${hexPoints(areas.map(a => Number(a.value) || 0), R, cx, cy)}" />`;
-    const dots = areas.map((a, i) => { const p = lifePoint(R * (Number(a.value) || 0) / 10, i, cx, cy); return `<circle class="life-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" />`; }).join('');
+    const shape = `<polygon class="life-shape" points="${hexPoints(scores, R, cx, cy)}" />`;
+    const dots = areas.map((a, i) => { const p = lifePoint(R * scores[i] / 10, i, cx, cy); return `<circle class="life-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" />`; }).join('');
     const labels = areas.map((a, i) => {
       const p = lifePoint(R + 24, i, cx, cy);
       const anchor = p.x > cx + 10 ? 'start' : p.x < cx - 10 ? 'end' : 'middle';
@@ -806,48 +963,141 @@
       return `<text class="life-label" x="${p.x.toFixed(1)}" y="${(p.y + dy).toFixed(1)}" text-anchor="${anchor}">${esc(a.name)}</text>`;
     }).join('');
     svg.innerHTML = rings + axes + shape + dots + labels;
-    document.getElementById('lifeLegend').innerHTML = areas.map(a => `<li><span>${esc(a.name)}</span><b>${a.value}</b></li>`).join('');
-    const avg = areas.reduce((sum, a) => sum + (Number(a.value) || 0), 0) / areas.length;
-    document.getElementById('lifeUpdated').textContent = state.life.updated
-      ? `Último check-in: ${shortDate(state.life.updated)} · média ${avg.toFixed(1)}`
-      : 'Faça seu primeiro check-in para acompanhar suas áreas.';
+    document.getElementById('lifeLegend').innerHTML = areas.map((a, i) => `<li><span>${esc(a.name)}</span><b>${scores[i].toFixed(1)}</b></li>`).join('');
+    const avg = overallAreaScore();
+    document.getElementById('lifeUpdated').textContent = `Semana de ${shortDate(state.life.week)} · média ${avg.toFixed(1)}`;
   }
-  function openLife() {
-    const wrap = document.getElementById('lifeInputs');
-    wrap.innerHTML = state.life.areas.map(a => `
-      <div class="life-slider-row">
-        <label for="life-${a.id}">${esc(a.name)}</label>
-        <output id="life-out-${a.id}">${a.value}</output>
-        <input id="life-${a.id}" type="range" min="0" max="10" step="1" value="${a.value}" data-id="${a.id}" />
-      </div>`).join('');
-    wrap.querySelectorAll('input[type="range"]').forEach(inp => {
-      inp.addEventListener('input', () => {
-        const out = document.getElementById('life-out-' + inp.dataset.id);
-        if (out) out.textContent = inp.value;
-      });
+
+  function renderAreas() {
+    const rail = document.getElementById('areasRail');
+    const detail = document.getElementById('areaDetail');
+    if (!rail || !detail) return;
+    ensureAreaWeek(true);
+    const avg = overallAreaScore();
+    document.getElementById('areasAverage').innerHTML = `${avg.toFixed(1)}<span>/10</span>`;
+    document.getElementById('areasWeek').textContent = `Semana de ${shortDate(state.life.week)}`;
+    const areas = state.life.areas;
+    if (!areas.some(a => a.id === state.life.selected)) state.life.selected = areas[0]?.id || 'estudos';
+    rail.innerHTML = areas.map(area => {
+      const score = areaScore(area);
+      return `<button class="areas-rail-item ${area.id === state.life.selected ? 'active' : ''}" data-area-id="${area.id}" type="button">
+        <span>${esc(area.name)}</span><b>${score.toFixed(1)}</b>
+      </button>`;
+    }).join('');
+    renderAreaDetail(areas.find(a => a.id === state.life.selected) || areas[0]);
+  }
+
+  function renderAreaDetail(area) {
+    const el = document.getElementById('areaDetail');
+    if (!el) return;
+    if (!area) {
+      el.innerHTML = '<div class="area-empty">Nenhuma área configurada ainda.</div>';
+      return;
+    }
+    const score = areaScore(area);
+    const done = area.parts.filter(part => areaPartProgress(part) >= 1).length;
+    const rows = area.parts.map(part => {
+      if (part.type === 'training') {
+        const week = trainWeekCount();
+        const target = Number(part.target) || 3;
+        const progress = Math.round(areaPartProgress(part) * 100);
+        return `<li class="area-part area-part-auto">
+          <div class="area-part-main"><b>${esc(part.text)}</b><small>${week} de ${target} treinos nesta semana</small></div>
+          <span class="area-auto-badge">${progress}%</span>
+        </li>`;
+      }
+      if (part.type === 'nutrition') {
+        const days = nutritionWeekDays();
+        const target = Number(part.target) || 5;
+        const meals = todayMeals();
+        const progress = Math.round(areaPartProgress(part) * 100);
+        return `<li class="area-part area-part-auto">
+          <div class="area-part-main"><b>${esc(part.text)}</b><small>${days} de ${target} dias saudáveis nesta semana</small>
+            <div class="meal-row">${DEFAULT_MEALS.map((label, i) => `<button class="meal-btn ${meals[i] ? 'active' : ''}" type="button" data-action="meal" data-index="${i}">${label}</button>`).join('')}</div>
+          </div>
+          <span class="area-auto-badge">${progress}%</span>
+        </li>`;
+      }
+      return `<li class="area-part ${part.done ? 'done' : ''}">
+        <button class="check-btn" type="button" data-action="toggle-part" data-id="${part.id}" aria-label="${part.done ? 'Desmarcar' : 'Concluir'}">${part.done ? '✓' : ''}</button>
+        <div class="area-part-main"><b>${esc(part.text)}</b><small>Parte manual · ${part.done ? 'concluída' : 'pendente'}</small></div>
+        <button class="del-btn" type="button" data-action="del-part" data-id="${part.id}" aria-label="Remover parte">×</button>
+      </li>`;
+    }).join('');
+    el.innerHTML = `
+      <div class="area-detail-head">
+        <div>
+          <p class="card-eyebrow">Área</p>
+          <h2 class="area-detail-title">${esc(area.name)}</h2>
+          <p class="area-detail-sub">${done} de ${area.parts.length} partes concluídas</p>
+        </div>
+        <div class="area-score" style="--score:${score * 10}">
+          <div class="area-score-inner"><b>${score.toFixed(1)}</b><small>de 10</small></div>
+        </div>
+      </div>
+      <div class="area-progress"><span style="width:${score * 10}%"></span></div>
+      <ul class="area-parts">${rows || '<li class="area-empty">Nenhuma parte ainda. Adicione uma abaixo.</li>'}</ul>
+      <form class="area-add" id="areaAddForm" autocomplete="off">
+        <input class="input" id="areaPartText" type="text" maxlength="80" placeholder="Nova parte desta área" />
+        <button class="btn-primary-soft" type="submit">Adicionar</button>
+      </form>
+      <div class="area-foot">
+        <span class="muted">Reset semanal só das partes manuais.</span>
+        <button class="btn-ghost btn-tiny" data-action="reset-area" type="button">Resetar partes</button>
+      </div>`;
+  }
+
+  const areasRail = document.getElementById('areasRail');
+  if (areasRail) {
+    areasRail.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-area-id]');
+      if (!btn) return;
+      state.life.selected = btn.dataset.areaId;
+      save();
+      renderAreas();
     });
-    const ov = document.getElementById('lifeOverlay');
-    ov.classList.add('open');
-    ov.setAttribute('aria-hidden', 'false');
   }
-  function closeLife() {
-    const ov = document.getElementById('lifeOverlay');
-    if (!ov) return;
-    ov.classList.remove('open');
-    ov.setAttribute('aria-hidden', 'true');
-  }
-  document.getElementById('lifeEditBtn').addEventListener('click', openLife);
-  document.getElementById('lifeCloseBtn').addEventListener('click', closeLife);
-  document.getElementById('lifeOverlay').addEventListener('click', (e) => { if (e.target.id === 'lifeOverlay') closeLife(); });
-  document.getElementById('lifeSaveBtn').addEventListener('click', () => {
-    document.querySelectorAll('#lifeInputs input[type="range"]').forEach(inp => {
-      const area = state.life.areas.find(a => a.id === inp.dataset.id);
-      if (area) area.value = Number(inp.value);
+  const areaDetail = document.getElementById('areaDetail');
+  if (areaDetail) {
+    areaDetail.addEventListener('click', (e) => {
+      const action = e.target.closest('[data-action]');
+      if (!action) return;
+      const area = state.life.areas.find(a => a.id === state.life.selected);
+      if (!area) return;
+      if (action.dataset.action === 'toggle-part') {
+        const part = area.parts.find(p => p.id === action.dataset.id);
+        if (!part || part.type !== 'check') return;
+        part.done = !part.done;
+        save(); renderAreas(); renderLife();
+      }
+      if (action.dataset.action === 'del-part') {
+        const part = area.parts.find(p => p.id === action.dataset.id);
+        if (!part || part.type !== 'check') return;
+        if (!confirm('Remover esta parte?')) return;
+        area.parts = area.parts.filter(p => p.id !== part.id);
+        save(); renderAreas(); renderLife();
+      }
+      if (action.dataset.action === 'meal') {
+        toggleMeal(Number(action.dataset.index));
+        renderAreas(); renderLife();
+      }
+      if (action.dataset.action === 'reset-area') {
+        if (!confirm('Resetar as partes manuais desta área nesta semana?')) return;
+        area.parts.forEach(part => { if (part.type === 'check') part.done = false; });
+        save(); renderAreas(); renderLife();
+      }
     });
-    state.life.updated = todayKey();
-    save(); renderLife(); closeLife();
-  });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLife(); });
+    areaDetail.addEventListener('submit', (e) => {
+      if (e.target.id !== 'areaAddForm') return;
+      e.preventDefault();
+      const area = state.life.areas.find(a => a.id === state.life.selected);
+      const input = document.getElementById('areaPartText');
+      const text = (input?.value || '').trim();
+      if (!area || !text) return;
+      area.parts.push({ id: uid(), text: text.slice(0, 80), type: 'check', done: false });
+      save(); renderAreas(); renderLife();
+    });
+  }
 
   // --- PWA install ---
   let deferredPrompt = null;
@@ -897,7 +1147,7 @@
     reading: false,
     reduceMotion: null, // null = follow system
     contrast: false,
-    tabs: { dashboard: true, hoje: true, semana: true, autocuidado: true, notas: true, treino: true, sugestoes: true, spotify: true },
+    tabs: { dashboard: true, hoje: true, semana: true, areas: true, autocuidado: true, notas: true, treino: true, sugestoes: true, spotify: true },
     spotifyUrl: ''
   };
   function loadSettings() {
@@ -941,11 +1191,13 @@
     const name = (settings.name || '').trim() || 'Bernardo';
     const heroName = document.getElementById('heroName');
     if (heroName) heroName.textContent = name;
+    const sideName = document.getElementById('sideName');
+    if (sideName) sideName.textContent = name;
     const footer = document.getElementById('footerText');
     if (footer) footer.textContent = `Meu Cantinho · ${name}`;
 
     // tabs visibility
-    const tabKeys = ['dashboard','semana','autocuidado','notas','treino','sugestoes','spotify'];
+    const tabKeys = ['dashboard','semana','areas','autocuidado','notas','treino','sugestoes','spotify'];
     let visibleCount = 1; // hoje
     tabKeys.forEach(k => { if (settings.tabs[k]) visibleCount++; });
     if (visibleCount === 0) settings.tabs.hoje = true;
@@ -1016,7 +1268,7 @@
       if (key === 'hoje') { cb.checked = true; return; }
       settings.tabs[key] = !!cb.checked;
       // ensure at least one tab visible besides hoje is not required, but hoje always on
-      const any = ['semana','autocuidado','notas','treino'].some(k => settings.tabs[k]);
+      const any = ['semana','areas','autocuidado','notas','treino'].some(k => settings.tabs[k]);
       // if none selected, keep hoje (already forced) — that's fine
       saveSettings(); applySettings();
     });
@@ -1309,6 +1561,7 @@
   renderCalendar();
   renderCare();
   renderTraining();
+  renderAreas();
   renderSuggestions();
   renderDashboard();
   renderSpotify();
