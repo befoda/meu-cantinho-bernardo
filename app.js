@@ -1387,16 +1387,29 @@
 
   document.getElementById('exportTrainBtn').addEventListener('click', () => {
     try {
+      const sessions = Array.isArray(state.training.sessions) ? state.training.sessions : [];
+      if (sessions.length === 0) {
+        setSettingsMsg('Não há treinos registrados para exportar ainda.');
+        return;
+      }
       const payload = {
         app: 'meu-cantinho',
         version: 1,
         exportedAt: new Date().toISOString(),
-        sessions: state.training.sessions,
-        badges: state.training.badges
+        sessions: sessions,
+        badges: state.training.badges || []
       };
       const name = (settings.name || 'meu-cantinho').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'meu-cantinho';
-      downloadBlob(`${name}-treino-para-thailane-${todayKey()}.json`, JSON.stringify(payload, null, 2), 'application/json');
-      setSettingsMsg('Treino exportado. Me envie esse arquivo para colocar no site da Thailane.');
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${name}-treino-para-thailane-${todayKey()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      setSettingsMsg(`Treino exportado: ${sessions.length} sessão${sessions.length === 1 ? '' : 'ões'}. Me envie esse arquivo.`);
     } catch (err) {
       setSettingsMsg('Não consegui exportar o treino agora.');
     }
