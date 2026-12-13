@@ -256,7 +256,16 @@
     if (!state.nutrition || typeof state.nutrition !== 'object') state.nutrition = { byDate: {} };
     if (!state.nutrition.byDate || typeof state.nutrition.byDate !== 'object') state.nutrition.byDate = {};
     ensureAreaWeek(true);
+    ensureRotationState();
     save();
+  }
+
+  function ensureRotationState() {
+    if (!state.rotation) {
+      state.rotation = { date: null, currentPath: '', log: [], read: [] };
+    }
+    if (!Array.isArray(state.rotation.log)) state.rotation.log = [];
+    if (!Array.isArray(state.rotation.read)) state.rotation.read = [];
   }
 
   // --- Tabs ---
@@ -321,6 +330,7 @@
     if (target === 'dashboard') renderDashboard();
     if (target === 'areas') renderAreas();
     if (target === 'spotify') renderSpotify();
+    if (target === 'rotacao') renderRotation();
   }
   tabs.forEach(tab => {
     tab.setAttribute('role', 'tab');
@@ -1201,7 +1211,7 @@
         merged.v = 3;
         try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged)); } catch(e) { /* ignore */ }
       }
-      if (!['obsidiana','obsidiana-aco','obsidiana-cobre','obsidiana-vinho'].includes(merged.theme)) merged.theme = 'obsidiana';
+      if (!['obsidiana','obsidiana-aco','obsidiana-cobre','obsidiana-vinho','areia','oceano','floresta','ameixa','brasa','ciano','lilas','dourado','grafite','vermelho'].includes(merged.theme)) merged.theme = 'obsidiana';
       if (typeof merged.spotifyUrl !== 'string') merged.spotifyUrl = '';
       if (!['normal','grande','maior'].includes(merged.font)) merged.font = 'normal';
       merged.tabs.hoje = true; // always visible
@@ -1233,10 +1243,10 @@
     const sideName = document.getElementById('sideName');
     if (sideName) sideName.textContent = name;
     const footer = document.getElementById('footerText');
-    if (footer) footer.textContent = `Meu Cantinho · ${name}`;
+    if (footer) footer.textContent = `Life OS · ${name}`;
 
     // tabs visibility
-    const tabKeys = ['dashboard','semana','areas','autocuidado','notas','treino','sugestoes','spotify'];
+    const tabKeys = ['dashboard','semana','areas','autocuidado','notas','treino','sugestoes','spotify','rotacao'];
     let visibleCount = 1; // hoje
     tabKeys.forEach(k => { if (settings.tabs[k]) visibleCount++; });
     if (visibleCount === 0) settings.tabs.hoje = true;
@@ -1371,7 +1381,7 @@
       setSettingsMsg('Cópia importada. Atualizando...');
       setTimeout(() => window.location.reload(), 500);
     } catch (err) {
-      setSettingsMsg('Não consegui ler essa cópia. Confira se é um arquivo do Meu Cantinho.');
+      setSettingsMsg('Não consegui ler essa cópia. Confira se é um arquivo do Life OS.');
     }
   });
 
@@ -1392,7 +1402,7 @@
   const suggestionMsg = document.getElementById('suggestionMsg');
   function suggestionMessage(text){
     const name = (settings.name || 'Bernardo').trim() || 'Bernardo';
-    return `Sugestão para o Meu Cantinho (de ${name}):\n\n${text}`;
+    return `Sugestão para o Life OS (de ${name}):\n\n${text}`;
   }
   function renderSuggestions(){
     const list = state.suggestions || [];
@@ -1435,7 +1445,7 @@
   }
   document.getElementById('suggestionEmail').addEventListener('click', () => {
     const entry = saveSuggestion(); if (!entry) return;
-    const subject = encodeURIComponent('Sugestão para o Meu Cantinho');
+    const subject = encodeURIComponent('Sugestão para o Life OS');
     const body = encodeURIComponent(suggestionMessage(entry.text));
     window.location.href = `mailto:besuzartsantos@gmail.com?subject=${subject}&body=${body}`;
     suggestionMsg.textContent = 'Abrindo seu e-mail. Confirme o envio por lá. 💌';
@@ -1587,8 +1597,147 @@
     renderSpotify(false);
   });
 
+
+  // --- Rotação de notas atômicas ---
+  const ROTATION_URL = 'rotation-notes.json';
+  const OBSIDIAN_VAULT = 'SecondBrain';
+  let rotationCatalog = [];
+
+  function hashString(str) {
+    let h = 0;
+    for (const ch of str) { h = ((h << 5) - h + ch.charCodeAt(0)) | 0; }
+    return h;
+  }
+
+  function ensureRotation(force = false) {
+    const rot = state.rotation;
+    const today = todayKey();
+    if (!force && rot.date === today && rot.currentPath) return rot.currentPath;
+    const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 30);
+    const cutoffKey = cutoff.toISOString().slice(0, 10);
+    const recent = new Set(rot.log.filter(e => e.date >= cutoffKey).map(e => e.path));
+    const candidates = rotationCatalog.filter(i => !recent.has(i.path));
+    if (candidates.length === 0) {
+      // relax: every note was used recently; use whole catalog
+      candidates.push(...rotationCatalog);
+    }
+    if (candidates.length === 0) {
+      rot.date = today; rot.currentPath = ''; save(); return '';
+    }
+    const idx = Math.abs(hashString(today + '|' + rotationCatalog.length)) % candidates.length;
+    const picked = candidates[idx];
+    rot.date = today; rot.currentPath = picked.path;
+    rot.log.push({ date: today, path: picked.path });
+    rot.log = rot.log.filter(e => e.date >= cutoffKey);
+    save();
+    return picked.path;
+  }
+
+  function rotationEntry() {
+    return rotationCatalog.find(i => i.path === state.rotation.currentPath) || null;
+  }
+
+  function obsidianUrl(path) {
+    const file = path.replace(/\.md$/, '');
+    const encoded = file.split('/').map(encodeURIComponent).join('/');
+    return `obsidian://open?vault=${encodeURIComponent(OBSIDIAN_VAULT)}&file=${encoded}`;
+  }
+
+  async function loadRotation() {
+    try {
+      const res = await fetch(ROTATION_URL);
+      if (!res.ok) throw new Error('catalog');
+      rotationCatalog = await res.json();
+    } catch (e) {
+      rotationCatalog = [];
+    }
+    ensureRotation();
+    renderRotation();
+  }
+
+  function renderRotation() {
+    const panel = document.getElementById('panel-rotacao');
+    if (!panel) return;
+    const entry = rotationEntry();
+    const card = document.getElementById('rotationCard');
+    const empty = document.getElementById('rotationEmpty');
+    const dash = document.getElementById('dashRotation');
+    const msg = document.getElementById('rotationMsg');
+
+    if (!entry || rotationCatalog.length === 0) {
+      if (card) { card.hidden = true; card.innerHTML = ''; }
+      if (empty) { empty.hidden = false; }
+      if (dash) { dash.textContent = 'Sem nota de rotação hoje.'; dash.hidden = false; }
+      if (msg) msg.textContent = '';
+      renderRotationHistory();
+      return;
+    }
+    if (card) {
+      card.hidden = false;
+      card.innerHTML = `
+        <p class="card-eyebrow">Rotação de hoje</p>
+        <h2 class="card-title">${esc(entry.title)}</h2>
+        <p class="rotation-tags">${esc(entry.area)} · ${(entry.tags || []).join(' · ') || 'sem tags'}</p>
+        <p class="rotation-excerpt">${esc(entry.excerpt || '')}</p>
+        <div class="rotation-actions">
+          <button type="button" id="rotationOpen" class="btn-primary-soft" data-url="${obsidianUrl(entry.path)}">Abrir no Obsidian</button>
+          <button type="button" id="rotationCopy" class="btn-ghost">Copiar [[link]]</button>
+          <button type="button" id="rotationRead" class="btn-ghost">Marcar como lida</button>
+        </div>
+      `;
+    }
+    if (empty) empty.hidden = true;
+    if (dash) { dash.textContent = entry.title; dash.hidden = false; }
+    if (msg) msg.textContent = '';
+    renderRotationHistory();
+    wireRotation();
+  }
+
+  function renderRotationHistory() {
+    const hist = document.getElementById('rotationHistory');
+    if (!hist) return;
+    const entries = (state.rotation.log || []).slice().reverse().slice(0, 10);
+    hist.innerHTML = entries.map(e => {
+      const i = rotationCatalog.find(x => x.path === e.path) || {};
+      const read = (state.rotation.read || []).includes(`${e.date}|${e.path}`);
+      return `<li class="rotation-history-item"><span class="rotation-history-date">${esc(e.date)}</span> <span class="rotation-history-title">${esc(i.title || e.path)}</span> <span class="rotation-history-read">${read ? 'lida' : '—'}</span></li>`;
+    }).join('');
+  }
+
+  function wireRotation() {
+    const open = document.getElementById('rotationOpen');
+    if (open) open.addEventListener('click', () => {
+      const entry = rotationEntry();
+      if (!entry) return;
+      const url = obsidianUrl(entry.path);
+      try { window.open(url, '_blank'); } catch (e) {}
+      copyText(url);
+      const msg = document.getElementById('rotationMsg');
+      if (msg) msg.textContent = 'Link do Obsidian copiado.';
+    });
+    const copy = document.getElementById('rotationCopy');
+    if (copy) copy.addEventListener('click', async () => {
+      const entry = rotationEntry();
+      if (!entry) return;
+      await copyText(`[[${entry.title}]]`);
+      const msg = document.getElementById('rotationMsg');
+      if (msg) msg.textContent = 'Wiki-link copiado.';
+    });
+    const read = document.getElementById('rotationRead');
+    if (read) read.addEventListener('click', () => {
+      const entry = rotationEntry();
+      if (!entry) return;
+      const key = `${todayKey()}|${entry.path}`;
+      if (!(state.rotation.read || []).includes(key)) {
+        if (!state.rotation.read) state.rotation.read = [];
+        state.rotation.read.push(key);
+      }
+      save();
+      renderRotation();
+    });
+  }
+
   // --- Init ---
-  applySettings();
   renderGreeting();
   renderWelcomeBack();
   renderTodos();
@@ -1599,6 +1748,8 @@
   renderTraining();
   renderAreas();
   renderSuggestions();
+  loadRotation();
+  wireRotation();
   renderDashboard();
   renderSpotify();
   renderTimer();

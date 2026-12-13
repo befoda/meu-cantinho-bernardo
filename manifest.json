@@ -1,7 +1,7 @@
 {
-  "name": "Meu Cantinho · Bernardo",
-  "short_name": "Cantinho",
-  "description": "Um cantinho para organizar o dia, os estudos, o treino e os planos.",
+  "name": "Life OS",
+  "short_name": "Life OS",
+  "description": "Seu sistema operacional pessoal: dia, estudos, treino e planos.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

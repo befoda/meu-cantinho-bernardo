@@ -1,0 +1,1378 @@
+[
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-a-natureza-das-vari-veis-de-treino-md",
+    "title": "A Natureza das Variáveis de Treino",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição",
+      "variáveis-de-treino",
+      "fisiologia-do-exercício",
+      "metodologia-do-treino"
+    ],
+    "excerpt": "As variáveis de treinamento são os \"botões de ajuste\" que o profissional de Educação Física manipula para gerir o estresse biológico e direcionar as adaptações do corpo [1]. Segundo as diretrizes mais recentes do ACSM (2026), a prescrição e",
+    "path": "Resources/Educação Física/Notas Atômicas/A Natureza das Variáveis de Treino.md",
+    "wiki": "[[A Natureza das Variáveis de Treino]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-a-regra-dos-0-37-por-s-rie-md",
+    "title": "A Regra dos 0,37% por Série",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "volume-de-treino",
+      "hipertrofia",
+      "dose-resposta"
+    ],
+    "excerpt": "A \"regra dos 0,37%\" quantifica a relação dose-resposta entre volume de treino e hipertrofia: dados de meta-regressão demonstram que cada série adicional realizada semanalmente está associada a um aumento médio de 0,37% na porcentagem de gan",
+    "path": "Resources/Educação Física/Notas Atômicas/A Regra dos 0,37% por Série.md",
+    "wiki": "[[A Regra dos 0,37% por Série]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-adapta-es-fisiol-gicas-ao-exerc-cio-md",
+    "title": "Adaptações Fisiológicas ao Exercício",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "musculação",
+      "treinamento"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Adaptações Fisiológicas ao Exercício.md",
+    "wiki": "[[Adaptações Fisiológicas ao Exercício]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-adapta-es-fisiol-gicas-ao-exerc-cio-resistido-md",
+    "title": "Adaptações Fisiológicas ao Exercício Resistido",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "musculação",
+      "treinamento"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Adaptações Fisiológicas ao Exercício Resistido.md",
+    "wiki": "[[Adaptações Fisiológicas ao Exercício Resistido]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-adapta-es-funcionais-em-idosos-md",
+    "title": "Adaptações Funcionais em Idosos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "idosos",
+      "envelhecimento",
+      "treinamento-resistido",
+      "funcionalidade"
+    ],
+    "excerpt": "No envelhecimento, a manipulação correta das variáveis de treino é o motor para o aumento da massa muscular esquelética, a melhora da força e a preservação da função física [4, 5]. As adaptações funcionais em idosos representam a tradução p",
+    "path": "Resources/Educação Física/Notas Atômicas/Adaptações Funcionais em Idosos.md",
+    "wiki": "[[Adaptações Funcionais em Idosos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-adapta-es-neuromusculares-e-morfol-gicas-md",
+    "title": "Adaptações Neuromusculares e Morfológicas",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento",
+      "musculação"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Adaptações Neuromusculares e Morfológicas.md",
+    "wiki": "[[Adaptações Neuromusculares e Morfológicas]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-aspectos-psicobiol-gicos-do-exerc-cio-md",
+    "title": "Aspectos Psicobiológicos do Exercício",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "psicobiologia",
+      "saúde-mental"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Aspectos Psicobiológicos do Exercício.md",
+    "wiki": "[[Aspectos Psicobiológicos do Exercício]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-aspectos-psicobiol-gicos-do-tr-md",
+    "title": "Aspectos Psicobiológicos do TR",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-mental",
+      "psicobiologia",
+      "treinamento-resistido"
+    ],
+    "excerpt": "O termo psicobiológico descreve a interface entre processos mentais e biológicos que emerge durante o exercício: sensações, afetos, ativação (arousal), humor e cognição em diálogo constante com respostas hormonais, neurais e metabólicas. No",
+    "path": "Resources/Educação Física/Notas Atômicas/Aspectos Psicobiológicos do TR.md",
+    "wiki": "[[Aspectos Psicobiológicos do TR]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-balan-o-proteico-e-catabolismo-md",
+    "title": "Balanço Proteico e Catabolismo",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "bioquímica",
+      "suplementação"
+    ],
+    "excerpt": "O balanço proteico muscular representa a diferença entre a síntese e a degradação de proteínas miofibrilares ao longo do tempo. Quando a síntese supera a degradação, o balanço é positivo e há acúmulo de massa muscular (hipertrofia); quando ",
+    "path": "Resources/Educação Física/Notas Atômicas/Balanço Proteico e Catabolismo.md",
+    "wiki": "[[Balanço Proteico e Catabolismo]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-benef-cios-cl-nicos-da-redu-o-press-rica-md",
+    "title": "Benefícios Clínicos da Redução Pressórica",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-cardiovascular",
+      "saúde-pública",
+      "prevenção",
+      "epidemiologia"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Benefícios Clínicos da Redução Pressórica.md",
+    "wiki": "[[Benefícios Clínicos da Redução Pressórica]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-bioenerg-tica-da-fosforilcreatina-md",
+    "title": "Bioenergética da Fosforilcreatina",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "bioquímica",
+      "fisiologia-do-exercício",
+      "nutrição-esportiva",
+      "suplementação"
+    ],
+    "excerpt": "A fosforilcreatina (PCr) é a forma fosforilada de alta energia da creatina armazenada no músculo esquelético — cerca de 95% do pool corporal total de creatina reside na musculatura [5]. A função primária da suplementação de creatina é eleva",
+    "path": "Resources/Educação Física/Notas Atômicas/Bioenergética da Fosforilcreatina.md",
+    "wiki": "[[Bioenergética da Fosforilcreatina]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-biof-sica-do-tecido-sseo-md",
+    "title": "Biofísica do Tecido Ósseo",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-óssea",
+      "biofísica",
+      "mecanotransdução",
+      "biomecânica"
+    ],
+    "excerpt": "A biofísica do tecido ósseo estuda como os estímulos físicos do ambiente mecânico são convertidos em respostas biológicas de remodelamento. O osso segue a lei de Wolff: remodela-se em resposta às cargas impostas, fortalecendo-se onde o estr",
+    "path": "Resources/Educação Física/Notas Atômicas/Biofísica do Tecido Ósseo.md",
+    "wiki": "[[Biofísica do Tecido Ósseo]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-biologia-das-c-lulas-sat-lites-md",
+    "title": "Biologia das Células Satélites",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biologia-muscular",
+      "biologia-molecular"
+    ],
+    "excerpt": "As células satélites são células precursoras miogênicas quiescentes (em repouso), localizadas entre o sarcolema e a lâmina basal da fibra muscular. Sob o estímulo do treinamento de resistência e da suplementação de creatina, tornam-se ativa",
+    "path": "Resources/Educação Física/Notas Atômicas/Biologia das Células Satélites.md",
+    "wiki": "[[Biologia das Células Satélites]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-biomec-nica-cl-nica-e-postura-md",
+    "title": "Biomecânica Clínica e Postura",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "coluna-vertebral",
+      "postura",
+      "prescrição",
+      "estabilidade",
+      "crossfit"
+    ],
+    "excerpt": "!rotacao-2026-11-29.pdf A biomecânica clínica estuda como as forças mecânicas (compressão axial, cisalhamento, torque e tração) interagem com as estruturas da coluna vertebral em pessoas com alterações posturais, como escoliose (desvio late",
+    "path": "Resources/Educação Física/Notas Atômicas/Biomecânica Clínica e Postura.md",
+    "wiki": "[[Biomecânica Clínica e Postura]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-biomec-nica-e-carga-tecidual-md",
+    "title": "Biomecânica e Carga Tecidual",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "prevenção-de-lesões",
+      "especificidade",
+      "carga-tecidual"
+    ],
+    "excerpt": "A análise da especificidade deve considerar a qualidade do movimento e a carga imposta a tecidos específicos [8]. Carga tecidual é a distribuição das forças — compressão, cisalhamento, tensão, torção — que um movimento gera sobre músculos, ",
+    "path": "Resources/Educação Física/Notas Atômicas/Biomecânica e Carga Tecidual.md",
+    "wiki": "[[Biomecânica e Carga Tecidual]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-biomec-nica-e-gest-o-de-cargas-na-coluna-vertebral-escoliose-cifose-e-lordose-md",
+    "title": "Biomecânica e Gestão de Cargas na Coluna Vertebral Escoliose, Cifose e Lordose",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "reabilitação",
+      "treinamento",
+      "coluna-vertebral"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Biomecânica e Gestão de Cargas na Coluna Vertebral Escoliose, Cifose e Lordose.md",
+    "wiki": "[[Biomecânica e Gestão de Cargas na Coluna Vertebral Escoliose, Cifose e Lordose]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-carboidratos-e-performance-md",
+    "title": "Carboidratos e Performance",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "fisiologia-do-exercício",
+      "bioquímica"
+    ],
+    "excerpt": "Os carboidratos são o combustível energético primário para o treinamento de resistência: fornecem a glicose necessária para a ressíntese de ATP e para a reposição do glicogênio muscular, o substrato que sustenta séries e treinos de alto vol",
+    "path": "Resources/Educação Física/Notas Atômicas/Carboidratos e Performance.md",
+    "wiki": "[[Carboidratos e Performance]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-como-treinamento-resistido-influencia-na-press-o-arterial-de-idosos-md",
+    "title": "Como treinamento resistido influencia na pressão arterial de idosos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "gerontologia",
+      "saúde-cardiovascular"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Como treinamento resistido influencia na pressão arterial de idosos.md",
+    "wiki": "[[Como treinamento resistido influencia na pressão arterial de idosos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-c-lulas-sat-lites-e-crescimento-muscular-md",
+    "title": "Células Satélites e Crescimento Muscular",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biologia-muscular",
+      "hipertrofia"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Células Satélites e Crescimento Muscular.md",
+    "wiki": "[[Células Satélites e Crescimento Muscular]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-diretrizes-acsm-2026-md",
+    "title": "Diretrizes ACSM 2026",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição",
+      "diretrizes",
+      "treinamento-resistido",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "O ACSM Position Stand (2026) do American College of Sports Medicine é o documento de referência mais atualizado para a prescrição de treinamento de resistência, voltado à função muscular, hipertrofia e performance física [6, 7]. Ele consoli",
+    "path": "Resources/Educação Física/Notas Atômicas/Diretrizes ACSM 2026.md",
+    "wiki": "[[Diretrizes ACSM 2026]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-dose-resposta-do-volume-cardiorrespirat-rio-md",
+    "title": "Dose-Resposta do Volume Cardiorrespiratório",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-cardiovascular",
+      "dose-resposta",
+      "volume",
+      "treinamento-resistido"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Dose-Resposta do Volume Cardiorrespiratório.md",
+    "wiki": "[[Dose-Resposta do Volume Cardiorrespiratório]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-dose-resposta-do-volume-de-treino-md",
+    "title": "Dose-Resposta do Volume de Treino",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "metodologia-do-treino",
+      "musculação"
+    ],
+    "excerpt": "O volume de treinamento — comumente definido pelo número de séries semanais por grupo muscular — é uma das variáveis mais críticas para a hipertrofia [1-3]. A literatura estabelece uma relação dose-resposta clara e gradual entre o volume e ",
+    "path": "Resources/Educação Física/Notas Atômicas/Dose-Resposta do Volume de Treino.md",
+    "wiki": "[[Dose-Resposta do Volume de Treino]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-dose-resposta-do-volume-semanal-md",
+    "title": "Dose-Resposta do Volume Semanal",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento",
+      "musculação"
+    ],
+    "excerpt": "O volume de treinamento é quantificado como o produto de séries × repetições × carga, ou, de forma mais prática, pelo número de séries semanais por grupo muscular [3, 9]. Ele é a variável determinante para o crescimento muscular (hipertrofi",
+    "path": "Resources/Educação Física/Notas Atômicas/Dose-Resposta do Volume Semanal.md",
+    "wiki": "[[Dose-Resposta do Volume Semanal]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-dose-resposta-em-sa-de-metab-lica-md",
+    "title": "Dose-Resposta em Saúde Metabólica",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-metabólica",
+      "dose-resposta",
+      "volume-de-treino",
+      "diabetes",
+      "hipertensão"
+    ],
+    "excerpt": "A relação dose-resposta do volume de treinamento resistido também se aplica a desfechos clínicos e metabólicos, e não apenas à hipertrofia. O TR, quando realizado com regularidade, atua como intervenção não farmacológica sobre o metabolismo",
+    "path": "Resources/Educação Física/Notas Atômicas/Dose-Resposta em Saúde Metabólica.md",
+    "wiki": "[[Dose-Resposta em Saúde Metabólica]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-eixo-igf-i-e-via-akt-mtor-md",
+    "title": "Eixo IGF-I e Via AKT-mTOR",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "bioquímica",
+      "nutrição-esportiva",
+      "suplementação"
+    ],
+    "excerpt": "O eixo IGF-I–AKT/mTOR é a principal cascata de sinalização anabólica que traduz os estímulos mecânicos e nutricionais em síntese de proteínas miofibrilares — o processo responsável pela hipertrofia muscular. O IGF-I muscular (MGF, Mechano G",
+    "path": "Resources/Educação Física/Notas Atômicas/Eixo IGF-I e Via AKT-mTOR.md",
+    "wiki": "[[Eixo IGF-I e Via AKT-mTOR]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-envelhecimento-e-degenera-o-neuromuscular-md",
+    "title": "Envelhecimento e Degeneração Neuromuscular",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "envelhecimento",
+      "fisiologia-neuromuscular"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Envelhecimento e Degeneração Neuromuscular.md",
+    "wiki": "[[Envelhecimento e Degeneração Neuromuscular]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-erros-t-cnicos-comuns-na-muscula-o-md",
+    "title": "Erros Técnicos Comuns na Musculação",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "coluna-vertebral",
+      "musculação",
+      "técnica",
+      "lesão"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Erros Técnicos Comuns na Musculação.md",
+    "wiki": "[[Erros Técnicos Comuns na Musculação]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-estrat-gias-de-densidade-md",
+    "title": "Estratégias de Densidade",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento",
+      "musculação",
+      "metodologia"
+    ],
+    "excerpt": "A densidade do treino é a relação entre o trabalho realizado (volume) e o tempo total da sessão. Estratégias de densidade são técnicas de prescrição que buscam maximizar o trabalho total realizado em um tempo dado ou acomodar o volume neces",
+    "path": "Resources/Educação Física/Notas Atômicas/Estratégias de Densidade.md",
+    "wiki": "[[Estratégias de Densidade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-da-for-a-muscular-md",
+    "title": "Fisiologia da Força Muscular",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento",
+      "musculação"
+    ],
+    "excerpt": "A força muscular é a capacidade de gerar tensão contra uma resistência, e sua prescrição depende prioritariamente da variável carga (intensidade) — a resistência absoluta imposta ao músculo, expressa em quilos ou em porcentagem de 1RM [3]. ",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia da Força Muscular.md",
+    "wiki": "[[Fisiologia da Força Muscular]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-da-for-a-m-xima-md",
+    "title": "Fisiologia da Força Máxima",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "força-máxima",
+      "especificidade",
+      "fisiologia",
+      "sistema-nervoso"
+    ],
+    "excerpt": "A força máxima — medida pelo teste de 1RM (uma repetição máxima) — é a maior força que o sistema neuromuscular consegue produzir em uma contração voluntária máxima. As adaptações de força são altamente dependentes da carga e da tarefa: se o",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia da Força Máxima.md",
+    "wiki": "[[Fisiologia da Força Máxima]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-da-for-a-vs-hipertrofia-md",
+    "title": "Fisiologia da Força vs. Hipertrofia",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "musculação",
+      "treinamento"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia da Força vs. Hipertrofia.md",
+    "wiki": "[[Fisiologia da Força vs. Hipertrofia]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-da-mps-e-volume-md",
+    "title": "Fisiologia da MPS e Volume",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia",
+      "síntese-proteica",
+      "volume-de-treino",
+      "hipertrofia"
+    ],
+    "excerpt": "A síntese proteica muscular (MPS) é o processo celular de produção de novas proteínas miofibrilares que sustenta a hipertrofia — o ganho estrutural de massa muscular. O volume de treino é determinante da fisiologia da MPS: a superioridade d",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia da MPS e Volume.md",
+    "wiki": "[[Fisiologia da MPS e Volume]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-do-envelhecimento-md",
+    "title": "Fisiologia do Envelhecimento",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "envelhecimento",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "A fisiologia do envelhecimento descreve as alterações estruturais e funcionais que reduzem a capacidade muscular com o avanço da idade. Os três processos centrais são: a dinapenia (perda de força), a sarcopenia (perda de massa) e o declínio",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia do Envelhecimento.md",
+    "wiki": "[[Fisiologia do Envelhecimento]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-do-envelhecimento-arterial-md",
+    "title": "Fisiologia do Envelhecimento Arterial",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-cardiovascular",
+      "envelhecimento",
+      "fisiologia"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia do Envelhecimento Arterial.md",
+    "wiki": "[[Fisiologia do Envelhecimento Arterial]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-do-exerc-cio-md",
+    "title": "Fisiologia do Exercício",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "ciência-do-exercício"
+    ],
+    "excerpt": "A fisiologia do exercício é o campo científico que estuda as respostas agudas e crônicas do organismo ao esforço físico, organizando os pilares das respostas biológicas ao treinamento. No contexto do treinamento resistido, ela descreve os m",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia do Exercício.md",
+    "wiki": "[[Fisiologia do Exercício]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-do-osso-trabecular-md",
+    "title": "Fisiologia do Osso Trabecular",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "coluna-vertebral",
+      "osso",
+      "densidade-óssea",
+      "fisiologia",
+      "osteogênese"
+    ],
+    "excerpt": "O osso trabecular (esponjoso) é o tipo de tecido ósseo formado por uma rede tridimensional de trabéculas, organizada ao longo das linhas de estresse para suportar cargas compressivas. Predomina nas vértebras, no extremo dos ossos longos (me",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia do Osso Trabecular.md",
+    "wiki": "[[Fisiologia do Osso Trabecular]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiologia-neuromuscular-md",
+    "title": "Fisiologia Neuromuscular",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-neuromuscular",
+      "força"
+    ],
+    "excerpt": "A fisiologia neuromuscular estuda a base neural do movimento e da força: o drive neural (comando enviado do cérebro aos músculos), o recrutamento de unidades motoras e a excitabilidade corticoespinhal [15, 23, 24]. As adaptações neuromuscul",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiologia Neuromuscular.md",
+    "wiki": "[[Fisiologia Neuromuscular]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-fisiopatologia-da-osteoporose-md",
+    "title": "Fisiopatologia da Osteoporose",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-óssea",
+      "osteoporose",
+      "gerontologia",
+      "fisiopatologia"
+    ],
+    "excerpt": "A osteoporose é uma patologia metabólica do esqueleto caracterizada pela redução acentuada da densidade mineral óssea (DMO) e pela deterioração da microarquitetura óssea, em que a reabsorção óssea supera a formação [1]. O resultado é a frag",
+    "path": "Resources/Educação Física/Notas Atômicas/Fisiopatologia da Osteoporose.md",
+    "wiki": "[[Fisiopatologia da Osteoporose]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-hipertrofia-revis-o-md",
+    "title": "Hipertrofia - Revisão",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "hipertrofia",
+      "revisão",
+      "treinamento-resistido",
+      "bioquímica",
+      "fisiologia-molecular"
+    ],
+    "excerpt": "--- A hipertrofia muscular é o aumento da área de secção transversal (AST) das fibras musculares esqueléticas, resultante de: Acúmulo de proteínas contráteis (actina e miosina) → crescimento dos miofilamentos [1, 2] Expansão do sarcoplasma ",
+    "path": "Resources/Educação Física/Notas Atômicas/Hipertrofia - Revisão.md",
+    "wiki": "[[Hipertrofia - Revisão]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-hipotens-o-p-s-exerc-cio-e-tr-md",
+    "title": "Hipotensão Pós-Exercício e TR",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-cardiovascular",
+      "hipotensão-pós-exercício",
+      "fisiologia"
+    ],
+    "excerpt": "A hipotensão pós-exercício (HPE) é a redução sustentada da pressão arterial abaixo dos valores pré-exercício, que pode persistir por horas após a sessão e somar-se às adaptações crônicas do treinamento. No treinamento resistido, a influênci",
+    "path": "Resources/Educação Física/Notas Atômicas/Hipotensão Pós-Exercício e TR.md",
+    "wiki": "[[Hipotensão Pós-Exercício e TR]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-interven-es-n-o-farmacol-gicas-md",
+    "title": "Intervenções Não Farmacológicas",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-mental",
+      "saúde-pública",
+      "intervenções-clínicas"
+    ],
+    "excerpt": "Intervenções não farmacológicas compreendem todas as estratégias terapêuticas e preventivas que não envolvem medicamentos — exercício físico, nutrição, sono, manejo de estresse, terapias cognitivas e mudanças de estilo de vida. Dentre elas,",
+    "path": "Resources/Educação Física/Notas Atômicas/Intervenções Não Farmacológicas.md",
+    "wiki": "[[Intervenções Não Farmacológicas]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-limiares-de-volume-baixo-m-dio-e-alto-md",
+    "title": "Limiares de Volume_ Baixo, Médio e Alto",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "volume-de-treino",
+      "hipertrofia",
+      "dose-resposta",
+      "prescrição"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Limiares de Volume_ Baixo, Médio e Alto.md",
+    "wiki": "[[Limiares de Volume_ Baixo, Médio e Alto]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-mecanismos-biomoleculares-da-suplementa-o-de-creatina-md",
+    "title": "Mecanismos Biomoleculares da Suplementação de Creatina",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "bioquímica",
+      "nutrição-esportiva",
+      "suplementação"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Mecanismos Biomoleculares da Suplementação de Creatina.md",
+    "wiki": "[[Mecanismos Biomoleculares da Suplementação de Creatina]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-mecanismos-celulares-osteoblastos-vs-osteoclastos-md",
+    "title": "Mecanismos Celulares - Osteoblastos vs Osteoclastos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-óssea",
+      "biologia-celular",
+      "osteoblastos",
+      "osteoclastos",
+      "remodelação-óssea",
+      "mecanotransdução"
+    ],
+    "excerpt": "--- --- Você faz força/impacto → o osso sofre uma deformação chamada strain (menos de 1% do comprimento — invisível a olho nu). Essa deformação movimenta fluido dentro da rede de canalículos ao redor dos osteócitos. O fluxo gera cisalhament",
+    "path": "Resources/Educação Física/Notas Atômicas/Mecanismos Celulares - Osteoblastos vs Osteoclastos.md",
+    "wiki": "[[Mecanismos Celulares - Osteoblastos vs Osteoclastos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-mecanismos-da-creatina-md",
+    "title": "Mecanismos da Creatina",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "suplementação",
+      "fisiologia-do-exercício",
+      "nutrição-esportiva",
+      "bioquímica"
+    ],
+    "excerpt": "A creatina (ácido α-metil guanidino acético) é um composto nitrogenado sintetizado endogenamente (principalmente no fígado, a partir de glicina, arginina e metionina) e obtido também via dieta, com cerca de 95% do estoque corporal armazenad",
+    "path": "Resources/Educação Física/Notas Atômicas/Mecanismos da Creatina.md",
+    "wiki": "[[Mecanismos da Creatina]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-mecanismos-de-for-a-e-hipertrofia-md",
+    "title": "Mecanismos de Força e Hipertrofia",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento-resistido",
+      "hipertrofia"
+    ],
+    "excerpt": "O principal mediador das adaptações de força é a intensidade da carga (quilos levantados), fundamentado no princípio da especificidade [1-4]. O volume (séries semanais por grupo muscular) apresenta relação dose-resposta com a hipertrofia [4",
+    "path": "Resources/Educação Física/Notas Atômicas/Mecanismos de Força e Hipertrofia.md",
+    "wiki": "[[Mecanismos de Força e Hipertrofia]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-mecanismos-de-les-o-por-fadiga-md",
+    "title": "Mecanismos de Lesão por Fadiga",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "coluna-vertebral",
+      "lesão",
+      "fadiga",
+      "core",
+      "estruturas-passivas"
+    ],
+    "excerpt": "A lesão por fadiga ocorre quando a proteção muscular ativa da coluna falha — por atraso no timing de ativação ou por fadiga — e a carga é transferida das estruturas contráteis (músculos) para as estruturas passivas (ligamentos, cápsulas, di",
+    "path": "Resources/Educação Física/Notas Atômicas/Mecanismos de Lesão por Fadiga.md",
+    "wiki": "[[Mecanismos de Lesão por Fadiga]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-mecanismos-neurais-da-for-a-md",
+    "title": "Mecanismos Neurais da Força",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-neuromuscular",
+      "força"
+    ],
+    "excerpt": "O ganho de força é amplamente mediado pela intensidade da carga e tem como base adaptações predominantemente neuromusculares [3, 4]. Essas adaptações envolvem o aumento do recrutamento de unidades motoras, a melhora da excitabilidade cortic",
+    "path": "Resources/Educação Física/Notas Atômicas/Mecanismos Neurais da Força.md",
+    "wiki": "[[Mecanismos Neurais da Força]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-metan-lise-tr-e-press-o-arterial-em-idosos-md",
+    "title": "Metanálise TR e Pressão Arterial em Idosos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-cardiovascular",
+      "metanálise",
+      "evidências",
+      "gerontologia"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Metanálise TR e Pressão Arterial em Idosos.md",
+    "wiki": "[[Metanálise TR e Pressão Arterial em Idosos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-metodologia-do-treinamento-e-vari-veis-de-controle-md",
+    "title": "Metodologia do Treinamento e Variáveis de Controle",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "metodologia-do-treino",
+      "prescrição",
+      "variáveis-de-treino",
+      "periodização"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Metodologia do Treinamento e Variáveis de Controle.md",
+    "wiki": "[[Metodologia do Treinamento e Variáveis de Controle]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-neuroplasticidade-e-muscula-o-md",
+    "title": "Neuroplasticidade e Musculação",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "neuroplasticidade",
+      "musculação",
+      "neurociência",
+      "sistema-nervoso-central"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Neuroplasticidade e Musculação.md",
+    "wiki": "[[Neuroplasticidade e Musculação]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-nutri-o-e-ergog-nicos-no-tr-md",
+    "title": "Nutrição e Ergogênicos no TR",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "fisiologia-do-exercício",
+      "suplementação"
+    ],
+    "excerpt": "A interação entre a nutrição e o treinamento de resistência é o fator determinante para a magnitude dos resultados em força, hipertrofia e composição corporal [1, 2]. A nutrição não atua apenas como combustível, mas como um sinalizador mole",
+    "path": "Resources/Educação Física/Notas Atômicas/Nutrição e Ergogênicos no TR.md",
+    "wiki": "[[Nutrição e Ergogênicos no TR]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-o-papel-das-miocinas-md",
+    "title": "O Papel das Miocinas",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia",
+      "miocinas",
+      "treinamento-resistido",
+      "saúde-sistêmica"
+    ],
+    "excerpt": "Miocinas são citocinas e fatores peptídicos produzidos e liberados pelas fibras musculares esqueléticas em contração, funcionando como moléculas sinalizadoras de comunicação entre o músculo e os demais órgãos. No contexto do treinamento res",
+    "path": "Resources/Educação Física/Notas Atômicas/O Papel das Miocinas.md",
+    "wiki": "[[O Papel das Miocinas]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-ossos-tudo-para-a-oat-md",
+    "title": "Ossos - Tudo para a OAT",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "morfofisiologia",
+      "ossos",
+      "anatomia",
+      "osteologia",
+      "OAT",
+      "flashcards",
+      "review",
+      "aula-prática"
+    ],
+    "excerpt": "--- --- Crânio, vértebras e costelas. Membros Superiores (MMSS) e Membros Inferiores (MMII). Cintura escapular e cintura pélvica --- --- --- Sustentação corporal Movimentação corporal Reserva de cálcio e fósforo Proteção dos órgãos Produção",
+    "path": "Resources/Educação Física/Notas Atômicas/Ossos - Tudo para a OAT.md",
+    "wiki": "[[Ossos - Tudo para a OAT]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-periodiza-o-linear-vs-ondulada-md",
+    "title": "Periodização Linear vs. Ondulada",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "periodização",
+      "especificidade",
+      "metodologia-do-treino",
+      "força"
+    ],
+    "excerpt": "A periodização é a organização temporal das variáveis de treino — carga, volume, intensidade — em fases, para otimizar as adaptações e evitar platôs. Cada modalidade exige um tipo de força (máxima, potência ou resistência), e o modelo de pe",
+    "path": "Resources/Educação Física/Notas Atômicas/Periodização Linear vs. Ondulada.md",
+    "wiki": "[[Periodização Linear vs. Ondulada]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-periodiza-o-nutricional-md",
+    "title": "Periodização Nutricional",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "treinamento",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "A periodização nutricional é o ajuste planejado da ingestão de nutrientes conforme a fase do treinamento — preparação, competição ou recuperação — e conforme os objetivos de composição corporal [16, 17]. Assim como o treino é periodizado ao",
+    "path": "Resources/Educação Física/Notas Atômicas/Periodização Nutricional.md",
+    "wiki": "[[Periodização Nutricional]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-prescri-o-do-exerc-cio-md",
+    "title": "Prescrição do Exercício",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição",
+      "treinamento-resistido",
+      "metodologia-do-treino",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "A prescrição do exercício é o processo estruturado pelo qual o profissional de Educação Física traduz objetivos individuais (hipertrofia, força, potência, saúde, funcionalidade) em um programa com doses específicas de estresse biológico. No",
+    "path": "Resources/Educação Física/Notas Atômicas/Prescrição do Exercício.md",
+    "wiki": "[[Prescrição do Exercício]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-prescri-o-para-dmo-intensidade-e-exc-ntrica-md",
+    "title": "Prescrição para DMO - Intensidade e Excêntrica",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-óssea",
+      "prescrição",
+      "intensidade",
+      "contração-excêntrica"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Prescrição para DMO - Intensidade e Excêntrica.md",
+    "wiki": "[[Prescrição para DMO - Intensidade e Excêntrica]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-prescri-o-para-idosos-md",
+    "title": "Prescrição para Idosos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição-de-treino",
+      "envelhecimento"
+    ],
+    "excerpt": "A prescrição de TR para idosos prioriza a funcionalidade, a segurança e o combate à resistência anabólica [6, 15]. As recomendações atuais para o treino tradicional são de 2-3 sessões semanais com intensidade de 70-85% de 1RM [5, 6]. Quando",
+    "path": "Resources/Educação Física/Notas Atômicas/Prescrição para Idosos.md",
+    "wiki": "[[Prescrição para Idosos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-prescri-o-para-jovens-adultos-md",
+    "title": "Prescrição para Jovens Adultos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição-de-treino",
+      "jovens"
+    ],
+    "excerpt": "A prescrição de treinamento resistido para jovens adultos baseia-se nas diretrizes tradicionais: frequências de 3-5 sessões semanais com cargas a partir de 60% de 1RM [5]. Nessa população, a capacidade de recuperação é alta, o que permite v",
+    "path": "Resources/Educação Física/Notas Atômicas/Prescrição para Jovens Adultos.md",
+    "wiki": "[[Prescrição para Jovens Adultos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-prescri-o-segura-para-idosos-cardiopatas-md",
+    "title": "Prescrição Segura para Idosos Cardiopatas",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-cardiovascular",
+      "cardiopatia",
+      "prescrição",
+      "segurança"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Prescrição Segura para Idosos Cardiopatas.md",
+    "wiki": "[[Prescrição Segura para Idosos Cardiopatas]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-preven-o-de-espondil-lise-e-hiperlordose-md",
+    "title": "Prevenção de Espondilólise e Hiperlordose",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biomecânica",
+      "coluna-vertebral",
+      "espondilólise",
+      "hiperlordose",
+      "crossfit",
+      "ginástica-artística"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Prevenção de Espondilólise e Hiperlordose.md",
+    "wiki": "[[Prevenção de Espondilólise e Hiperlordose]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-preven-o-de-quedas-e-funcionalidade-md",
+    "title": "Prevenção de Quedas e Funcionalidade",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-óssea",
+      "prevenção-de-quedas",
+      "funcionalidade",
+      "gerontologia"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Prevenção de Quedas e Funcionalidade.md",
+    "wiki": "[[Prevenção de Quedas e Funcionalidade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-princ-pio-da-especificidade-no-tr-md",
+    "title": "Princípio da Especificidade no TR",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "metodologia-do-treino",
+      "musculação"
+    ],
+    "excerpt": "O Princípio da Especificidade é um dos pilares da teoria do treinamento desportivo: as adaptações biológicas e neuromusculares são diretamente proporcionais e específicas ao tipo de estímulo imposto [1, 2]. O organismo se ajusta ao estresse",
+    "path": "Resources/Educação Física/Notas Atômicas/Princípio da Especificidade no TR.md",
+    "wiki": "[[Princípio da Especificidade no TR]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-prote-nas-e-s-ntese-proteica-md",
+    "title": "Proteínas e Síntese Proteica",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "bioquímica",
+      "suplementação",
+      "proteínas"
+    ],
+    "excerpt": "As proteínas alimentares fornecem os aminoácidos essenciais necessários para a síntese de novas proteínas miofibrilares — o processo central da hipertrofia. A síntese proteica muscular é regulada pelo balanço entre disponibilidade de aminoá",
+    "path": "Resources/Educação Física/Notas Atômicas/Proteínas e Síntese Proteica.md",
+    "wiki": "[[Proteínas e Síntese Proteica]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-qualidade-de-vida-e-funcionalidade-md",
+    "title": "Qualidade de Vida e Funcionalidade",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "gerontologia",
+      "qualidade-de-vida",
+      "funcionalidade",
+      "treinamento-resistido",
+      "sarcopenia",
+      "saúde-mental"
+    ],
+    "excerpt": "Por que a força cai mais rápido que a massa (o porquê do porquê): entre 40 e 70 anos a massa muscular cai 8% por década; após os 70, 10% a cada 10 anos. A força cai 2,5–3,5x mais rápido — 25–35% a cada 10 anos após os 70. Essa defasca é o m",
+    "path": "Resources/Educação Física/Notas Atômicas/Qualidade de Vida e Funcionalidade.md",
+    "wiki": "[[Qualidade de Vida e Funcionalidade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-responsividade-ao-treinamento-md",
+    "title": "Responsividade ao Treinamento",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento",
+      "individualidade-biológica"
+    ],
+    "excerpt": "A responsividade ao treinamento refere-se à variação individual na magnitude das adaptações a um mesmo programa de exercícios: submetidos a estímulos idênticos, alguns indivíduos ganham muito músculo e força (\"respondedores\"), enquanto outr",
+    "path": "Resources/Educação Física/Notas Atômicas/Responsividade ao Treinamento.md",
+    "wiki": "[[Responsividade ao Treinamento]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-responsividade-e-gen-tica-md",
+    "title": "Responsividade e Genética",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "genética",
+      "responsividade"
+    ],
+    "excerpt": "A responsividade ao treinamento tem forte componente genético: a capacidade de adaptação é particular de cada indivíduo, e enquanto alguns ganham massa expressiva, outros podem ter respostas nulas ou negativas frente ao mesmo protocolo [18-",
+    "path": "Resources/Educação Física/Notas Atômicas/Responsividade e Genética.md",
+    "wiki": "[[Responsividade e Genética]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-responsividade-e-idade-md",
+    "title": "Responsividade e Idade",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "responsividade",
+      "envelhecimento"
+    ],
+    "excerpt": "A responsividade ao treinamento ao longo do envelhecimento é um ponto de debate na literatura: a idade reduziria a capacidade de responder ao estímulo? Dados de meta-regressão indicam que não há interação significativa entre a idade e o vol",
+    "path": "Resources/Educação Física/Notas Atômicas/Responsividade e Idade.md",
+    "wiki": "[[Responsividade e Idade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-responsividade-e-individualidade-md",
+    "title": "Responsividade e Individualidade",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "individualidade",
+      "responsividade",
+      "especificidade",
+      "metodologia-do-treino"
+    ],
+    "excerpt": "A responsividade ao treinamento é a magnitude da adaptação individual a um estímulo dado, e a individualidade é a razão biológica pela qual pessoas submetidas ao mesmo programa respondem de formas diferentes. A especificidade do estímulo di",
+    "path": "Resources/Educação Física/Notas Atômicas/Responsividade e Individualidade.md",
+    "wiki": "[[Responsividade e Individualidade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-responsividade-interindividual-md",
+    "title": "Responsividade Interindividual",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "responsividade",
+      "treinamento"
+    ],
+    "excerpt": "A responsividade interindividual refere-se à capacidade particular de cada indivíduo de se adaptar ao treinamento: enquanto alguns ganham força e massa muscular de forma expressiva, outros apresentam respostas moderadas, nulas ou até negati",
+    "path": "Resources/Educação Física/Notas Atômicas/Responsividade Interindividual.md",
+    "wiki": "[[Responsividade Interindividual]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-sa-de-mental-e-tr-md",
+    "title": "Saúde Mental e TR",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "treinamento-resistido",
+      "saúde-mental"
+    ],
+    "excerpt": "O treinamento de resistência demonstra eficácia na redução significativa dos sintomas de depressão e ansiedade e na melhora da qualidade de vida, tanto em idosos quanto em estudantes universitários [1, 2]. O TR é identificado como ferrament",
+    "path": "Resources/Educação Física/Notas Atômicas/Saúde Mental e TR.md",
+    "wiki": "[[Saúde Mental e TR]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-sa-de-mental-no-ambiente-acad-mico-md",
+    "title": "Saúde Mental no Ambiente Acadêmico",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-mental",
+      "ambiente-acadêmico",
+      "estudantes"
+    ],
+    "excerpt": "A vida universitária é marcada por cargas elevadas de estresse, privação de sono, sedentarismo e demandas de desempenho que elevam a prevalência de transtornos mentais comuns (TMC) — ansiedade, depressão e sintomas somáticos — em estudantes",
+    "path": "Resources/Educação Física/Notas Atômicas/Saúde Mental no Ambiente Acadêmico.md",
+    "wiki": "[[Saúde Mental no Ambiente Acadêmico]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-sa-de-mental-sist-mica-md",
+    "title": "Saúde Mental Sistêmica",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-mental",
+      "psicobiologia"
+    ],
+    "excerpt": "A saúde mental sistêmica refere-se aos benefícios psicobiológicos do exercício que se manifestam de forma integrada sobre corpo e mente. O exercício demonstra eficácia na redução de sintomas de depressão e ansiedade tanto em estudantes univ",
+    "path": "Resources/Educação Física/Notas Atômicas/Saúde Mental Sistêmica.md",
+    "wiki": "[[Saúde Mental Sistêmica]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-sincronia-de-treino-e-sono-impacto-na-s-ntese-proteica-muscular-md",
+    "title": "Sincronia de Treino e Sono - Impacto na Síntese Proteica Muscular",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "sono",
+      "hipertrofia",
+      "síntese-proteica",
+      "recuperação",
+      "saúde"
+    ],
+    "excerpt": "A síntese proteica muscular (MPS) não acontece só no musculo — ela acontece dentro de uma janela que inclui o sono. Mesmo com treino e proteína adequados, a privação de sono suprime a MPS e desloca o balanço proteico para o lado do cataboli",
+    "path": "Resources/Educação Física/Notas Atômicas/Sincronia de Treino e Sono - Impacto na Síntese Proteica Muscular.md",
+    "wiki": "[[Sincronia de Treino e Sono - Impacto na Síntese Proteica Muscular]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-sinergia-nutricional-e-hormonal-md",
+    "title": "Sinergia Nutricional e Hormonal",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-óssea",
+      "nutrição",
+      "hormônios",
+      "osteoporose"
+    ],
+    "excerpt": "A saúde óssea é o produto da interação entre estímulo mecânico (exercício), substratos nutricionais e ambiente hormonal. O treinamento resistido sozinho não é suficiente: o osso precisa de matéria-prima para mineralizar (cálcio, fósforo) e ",
+    "path": "Resources/Educação Física/Notas Atômicas/Sinergia Nutricional e Hormonal.md",
+    "wiki": "[[Sinergia Nutricional e Hormonal]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-sinergia-nutri-o-treino-md",
+    "title": "Sinergia Nutrição-Treino",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "fisiologia-do-exercício",
+      "treinamento"
+    ],
+    "excerpt": "A interação entre a nutrição e o treinamento de resistência é o fator determinante para a magnitude dos resultados em força, hipertrofia e composição corporal [1, 2]. O princípio central é que a nutrição não atua apenas como combustível, ma",
+    "path": "Resources/Educação Física/Notas Atômicas/Sinergia Nutrição-Treino.md",
+    "wiki": "[[Sinergia Nutrição-Treino]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-s-ntese-proteica-e-volume-md",
+    "title": "Síntese Proteica e Volume",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "bioquímica",
+      "treinamento"
+    ],
+    "excerpt": "A síntese proteica muscular (MPS) é o processo de construção de novas proteínas miofibrilares que, quando acumulado acima da degradação, gera hipertrofia. O treinamento de resistência com volume elevado é o estímulo que aumenta tanto a magn",
+    "path": "Resources/Educação Física/Notas Atômicas/Síntese Proteica e Volume.md",
+    "wiki": "[[Síntese Proteica e Volume]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-timing-de-nutrientes-md",
+    "title": "Timing de Nutrientes",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "nutrição-esportiva",
+      "suplementação",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "O timing de nutrientes é a estratégia de distribuir a ingestão de nutrientes ao longo do tempo de forma a maximizar as adaptações do treinamento — em especial, a síntese proteica muscular (MPS) e a recuperação. O princípio fisiológico que o",
+    "path": "Resources/Educação Física/Notas Atômicas/Timing de Nutrientes.md",
+    "wiki": "[[Timing de Nutrientes]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-tr-e-redu-o-de-depress-o-e-ansiedade-md",
+    "title": "TR e Redução de Depressão e Ansiedade",
+    "area": "Educação Física",
+    "tags": [],
+    "excerpt": "[Marinelli et al. 2024] Early Intervention in Psychiatry — TR reduziu depressão (g = −1,06) e ansiedade (g = −1,02) em jovens ≤26 anos com sintomas clinicamente elevados; em estudos só de TR, a redução de depressão foi ainda maior (g = −1,3",
+    "path": "Resources/Educação Física/Notas Atômicas/TR e Redução de Depressão e Ansiedade.md",
+    "wiki": "[[TR e Redução de Depressão e Ansiedade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-transfer-ncia-funcional-no-idoso-md",
+    "title": "Transferência Funcional no Idoso",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "idosos",
+      "funcionalidade",
+      "especificidade",
+      "prevenção-de-quedas"
+    ],
+    "excerpt": "Transferência funcional é o grau com que os ganhos obtidos no treino se convertem em melhora das atividades da vida diária (AVD). No contexto de idosos e populações clínicas, a especificidade determina a transferência dos ganhos do treino p",
+    "path": "Resources/Educação Física/Notas Atômicas/Transferência Funcional no Idoso.md",
+    "wiki": "[[Transferência Funcional no Idoso]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-treinamento-de-pot-ncia-e-pliometria-md",
+    "title": "Treinamento de Potência e Pliometria",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "potência",
+      "pliometria",
+      "especificidade",
+      "treinamento"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Treinamento de Potência e Pliometria.md",
+    "wiki": "[[Treinamento de Potência e Pliometria]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-treinamento-resistido-tr-na-preven-o-e-tratamento-da-osteoporose-em-idosos-md",
+    "title": "Treinamento Resistido (TR) na Prevenção e Tratamento da Osteoporose em Idosos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "gerontologia",
+      "saúde-óssea"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Treinamento Resistido (TR) na Prevenção e Tratamento da Osteoporose em Idosos.md",
+    "wiki": "[[Treinamento Resistido (TR) na Prevenção e Tratamento da Osteoporose em Idosos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-treinamento-resistido-e-sa-de-mental-md",
+    "title": "Treinamento Resistido e Saúde Mental",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "saúde-mental",
+      "treinamento-resistido",
+      "qualidade-de-vida",
+      "psicobiologia"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Treinamento Resistido e Saúde Mental.md",
+    "wiki": "[[Treinamento Resistido e Saúde Mental]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-treino-resistido-md",
+    "title": "Treino resistido",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "treinamento-resistido",
+      "fisiologia",
+      "prescrição"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Treino resistido.md",
+    "wiki": "[[Treino resistido]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-vari-veis-de-prescri-o-carga-vs-volume-md",
+    "title": "Variáveis de Prescrição Carga vs Volume",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "treinamento",
+      "musculação"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Variáveis de Prescrição Carga vs Volume.md",
+    "wiki": "[[Variáveis de Prescrição Carga vs Volume]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-vari-veis-de-prescri-o-e-desfechos-md",
+    "title": "Variáveis de Prescrição e Desfechos",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição-de-treino",
+      "musculação",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "Sem trecho extraído.",
+    "path": "Resources/Educação Física/Notas Atômicas/Variáveis de Prescrição e Desfechos.md",
+    "wiki": "[[Variáveis de Prescrição e Desfechos]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-vari-veis-de-treinamento-md",
+    "title": "Variáveis de Treinamento",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "treinamento-resistido",
+      "prescrição",
+      "fisiologia-do-exercício"
+    ],
+    "excerpt": "As variáveis de treinamento são os \"botões de ajuste\" que o profissional de Educação Física utiliza para manipular o estresse biológico e direcionar as adaptações do corpo [1]. Segundo as diretrizes do ACSM de 2026, a prescrição eficaz depe",
+    "path": "Resources/Educação Física/Notas Atômicas/Variáveis de Treinamento.md",
+    "wiki": "[[Variáveis de Treinamento]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-via-mkk3b-p38-mk2-sinaliza-o-exclusiva-do-treino-de-for-a-md",
+    "title": "Via MKK3b-p38-MK2 - Sinalização Exclusiva do Treino de Força",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "fisiologia-do-exercício",
+      "bioquímica",
+      "hipertrofia",
+      "sinalização-celular"
+    ],
+    "excerpt": "Em 2025, um grupo de pesquisa identificou uma cascata de sinalização ativada prolongadamente e de forma exclusiva pelo treino de resistido, sem resposta equivalente ao treino aeróbico: MKK3b/6 → p38 → MK2 → mTORC1. O achado foi publicado no",
+    "path": "Resources/Educação Física/Notas Atômicas/Via MKK3b-p38-MK2 - Sinalização Exclusiva do Treino de Força.md",
+    "wiki": "[[Via MKK3b-p38-MK2 - Sinalização Exclusiva do Treino de Força]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-vias-moleculares-da-hipertrofia-md",
+    "title": "Vias Moleculares da Hipertrofia",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biologia-molecular",
+      "hipertrofia"
+    ],
+    "excerpt": "A hipertrofia muscular refere-se ao aumento da área de secção transversal das fibras musculares, devido ao acúmulo de proteínas contráteis e à expansão do sarcoplasma [11, 12]. Seu principal mediador é o volume de treinamento (número de sér",
+    "path": "Resources/Educação Física/Notas Atômicas/Vias Moleculares da Hipertrofia.md",
+    "wiki": "[[Vias Moleculares da Hipertrofia]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-vias-moleculares-de-sinaliza-o-md",
+    "title": "Vias Moleculares de Sinalização",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "biologia-molecular",
+      "hipertrofia"
+    ],
+    "excerpt": "As vias moleculares de sinalização são as rotas intracelulares que traduzem o estímulo mecânico do treinamento de resistência em resposta adaptativa — sobretudo síntese proteica e crescimento muscular. A via PI3K-AKT/mTOR é o principal regu",
+    "path": "Resources/Educação Física/Notas Atômicas/Vias Moleculares de Sinalização.md",
+    "wiki": "[[Vias Moleculares de Sinalização]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-volume-dose-resposta-md",
+    "title": "Volume Dose-Resposta",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "prescrição-de-treino",
+      "volume-de-treino",
+      "hipertrofia"
+    ],
+    "excerpt": "O volume de treinamento (número de séries semanais por grupo muscular) apresenta uma relação dose-resposta com o crescimento muscular: quanto maior o volume, maior a hipertrofia, até um ponto de platô [4-7, 24-26]. Realizar pelo menos 10 sé",
+    "path": "Resources/Educação Física/Notas Atômicas/Volume Dose-Resposta.md",
+    "wiki": "[[Volume Dose-Resposta]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-volume-e-preven-o-de-n-o-responsividade-md",
+    "title": "Volume e Prevenção de Não-Responsividade",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "volume-de-treino",
+      "individualidade",
+      "dose-resposta",
+      "responsividade"
+    ],
+    "excerpt": "Nem todo mundo responde ao treino de força da mesma forma. Algumas pessoas ganham músculo e força rápido (responders), outras pouco ou nada — até aqui, nada de MUITO bom. A questão central desta nota: \"não-responder\" é uma sentença ou um pr",
+    "path": "Resources/Educação Física/Notas Atômicas/Volume e Prevenção de Não-Responsividade.md",
+    "wiki": "[[Volume e Prevenção de Não-Responsividade]]"
+  },
+  {
+    "id": "resources-educa-o-f-sica-notas-at-micas-volume-vs-intensidade-na-for-a-md",
+    "title": "Volume vs. Intensidade na Força",
+    "area": "Educação Física",
+    "tags": [
+      "educação-física",
+      "volume-de-treino",
+      "força",
+      "intensidade",
+      "prescrição"
+    ],
+    "excerpt": "Volume (quantidade total de séries e repetições realizadas) e intensidade (% de carga máxima ou esforço) são as duas variáveis centrais da prescrição de treinamento resistido, mas atuam sobre desfechos diferentes. O volume de treino é a var",
+    "path": "Resources/Educação Física/Notas Atômicas/Volume vs. Intensidade na Força.md",
+    "wiki": "[[Volume vs. Intensidade na Força]]"
+  },
+  {
+    "id": "resources-nutri-o-notas-at-micas-hist-ria-da-sa-de-p-blica-no-brasil-md",
+    "title": "História da saúde pública no Brasil",
+    "area": "Nutrição",
+    "tags": [
+      "saúde-pública",
+      "história",
+      "sus",
+      "vigilância",
+      "notas-atômicas",
+      "nutrição"
+    ],
+    "excerpt": "Nota atômica criada a partir da transcrição (documentário/dramatização sobre a evolução da saúde pública brasileira, do início do século XX até o SUS pós-Pacto pela Saúde). As datas em negrito são conhecimento geral consolidado; o restante ",
+    "path": "Resources/Nutrição/Notas Atômicas/História da saúde pública no Brasil.md",
+    "wiki": "[[História da saúde pública no Brasil]]"
+  }
+]

@@ -7,12 +7,14 @@
   <meta name="color-scheme" content="dark" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Meu Cantinho — painel pessoal para organizar o dia, estudos, treino e planos." />
-  <title>Meu Cantinho · Bernardo</title>
+  <meta name="description" content="Seu sistema operacional pessoal: dia, estudos, treino e planos." />
+  <title>Life OS</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
   <link rel="icon" href="icons/icon-192.png" type="image/png" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="themes.css" />
 </head>
 <body data-theme="obsidiana">
   <div class="bg-blobs" aria-hidden="true">
@@ -25,7 +27,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="mobile-brand">
-      <span>Meu Cantinho</span>
+      <span>Life OS</span>
       <small id="mobileSection">Dashboard</small>
     </div>
     <button class="mobile-settings" id="mobileSettingsBtn" type="button" aria-label="Abrir ajustes" aria-haspopup="dialog">
@@ -38,7 +40,7 @@
     <div class="side-brand">
       <span class="side-mark" aria-hidden="true">MC</span>
       <div>
-        <p class="side-title">Meu Cantinho</p>
+        <p class="side-title">Life OS</p>
         <p class="side-sub" id="sideName">Bernardo</p>
       </div>
     </div>
@@ -77,6 +79,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6Z"/><path d="M14 3v5h5M9 12h6M9 16h6"/></svg>
         <span class="tab-label">Notas</span>
       </button>
+      <button class="tab" data-tab="rotacao" aria-selected="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.5 8.5a8 8 0 1 0 .5 6.8"/><path d="M20 4v5h-5"/></svg>
+        <span class="tab-label">Rotação</span>
+      </button>
       <button class="tab" data-tab="sugestoes" aria-selected="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.6-1.2 1.3-1.3 2.5h-4.4c-.1-1.2-.5-1.9-1.3-2.5Z"/></svg>
         <span class="tab-label">Ideias</span>
@@ -101,7 +107,7 @@
       <div class="hero-top-row">
         <p class="eyebrow">painel pessoal · Bernardo</p>
       </div>
-      <h1 class="hero-title">Meu Cantinho</h1>
+      <h1 class="hero-title">Life OS</h1>
       <p class="hero-sub">Organização do dia, estudos, treino e planos. Sem ruído.</p>
       <div class="dedication">
         <span>Para <strong id="heroName">Bernardo</strong>.</span>
@@ -453,6 +459,32 @@
         <p class="message-text">"Constância vence intensidade. O resto é conversa."</p>
         <p class="message-sign">— Peter</p>
       </div>
+      <div class="card card-soft">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Rotação hoje</p>
+            <h2 class="card-title">Nota atômica do dia</h2>
+          </div>
+          <span class="pill" id="dashRotation"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROTAÇÃO -->
+    <section class="panel" id="panel-rotacao">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <p class="card-eyebrow">Leitura diária</p>
+            <h2 class="card-title">Rotação de notas atômicas</h2>
+          </div>
+          <span class="pill" id="rotationDate"></span>
+        </div>
+        <div id="rotationCard" class="card-soft" hidden></div>
+        <div id="rotationEmpty" class="empty-state">Sem catálogo de rotação disponível ainda.</div>
+        <p id="rotationMsg" class="muted small-note" aria-live="polite"></p>
+        <ul class="rotation-history" id="rotationHistory"></ul>
+      </div>
     </section>
 
     <!-- TREINO -->
@@ -530,11 +562,11 @@
         <div class="card-head">
           <div>
             <p class="card-eyebrow">Feedback</p>
-            <h2 class="card-title">Suas ideias para o cantinho</h2>
+            <h2 class="card-title">Suas ideias para o Life OS</h2>
           </div>
           <span class="pill pill-rose">ideias</span>
         </div>
-        <p class="muted">Escreva o que faria o cantinho ficar mais a sua cara. A ideia fica guardada e pode ir para o Peter.</p>
+        <p class="muted">Escreva o que faria o Life OS ficar mais a sua cara. A ideia fica guardada e pode ir para o Peter.</p>
         <textarea class="notes-area" id="suggestionText" placeholder="Ex: queria um espaço para os meus estudos...&#10;ou um lembrete do remédio..." rows="4"></textarea>
         <div class="suggestion-actions">
           <button type="button" class="btn-primary-soft" id="suggestionEmail">Enviar por e-mail</button>
@@ -598,7 +630,7 @@
     </main>
 
     <footer class="footer">
-      <p id="footerText">Meu Cantinho · feito para Bernardo</p>
+      <p id="footerText">Life OS · feito para Bernardo</p>
       <button class="btn-ghost btn-tiny" id="installBtn" type="button" hidden>Instalar app</button>
     </footer>
   </div>
@@ -608,7 +640,7 @@
       <div class="settings-head">
         <div>
           <p class="card-eyebrow">Do seu jeitinho</p>
-          <h2 class="card-title" id="settingsTitle">Ajustes do cantinho</h2>
+          <h2 class="card-title" id="settingsTitle">Ajustes do Life OS</h2>
         </div>
         <button class="btn-ghost" id="closeSettingsBtn" type="button">Fechar</button>
       </div>
@@ -621,11 +653,21 @@
 
       <div class="setting-group">
         <p class="setting-label">Tema</p>
-        <div class="choice-row" id="themeChoices">
-          <button type="button" class="choice-btn" data-theme="obsidiana">Obsidiana</button>
-          <button type="button" class="choice-btn" data-theme="obsidiana-aco">Aço</button>
-          <button type="button" class="choice-btn" data-theme="obsidiana-cobre">Cobre</button>
-          <button type="button" class="choice-btn" data-theme="obsidiana-vinho">Vinho</button>
+        <div class="choice-row theme-grid" id="themeChoices">
+          <button type="button" class="choice-btn" data-theme="obsidiana" style="--dot:#9fb3a4"><span class="theme-dot"></span>Obsidiana</button>
+          <button type="button" class="choice-btn" data-theme="obsidiana-aco" style="--dot:#9db4c7"><span class="theme-dot"></span>Aço</button>
+          <button type="button" class="choice-btn" data-theme="obsidiana-cobre" style="--dot:#c7a184"><span class="theme-dot"></span>Cobre</button>
+          <button type="button" class="choice-btn" data-theme="obsidiana-vinho" style="--dot:#c78f9c"><span class="theme-dot"></span>Vinho</button>
+          <button type="button" class="choice-btn" data-theme="areia" style="--dot:#d6c3a1"><span class="theme-dot"></span>Areia</button>
+          <button type="button" class="choice-btn" data-theme="oceano" style="--dot:#8fb8c9"><span class="theme-dot"></span>Oceano</button>
+          <button type="button" class="choice-btn" data-theme="floresta" style="--dot:#9fbf9a"><span class="theme-dot"></span>Floresta</button>
+          <button type="button" class="choice-btn" data-theme="ameixa" style="--dot:#c39ab8"><span class="theme-dot"></span>Ameixa</button>
+          <button type="button" class="choice-btn" data-theme="brasa" style="--dot:#d99a7c"><span class="theme-dot"></span>Brasa</button>
+          <button type="button" class="choice-btn" data-theme="ciano" style="--dot:#87c7c7"><span class="theme-dot"></span>Ciano</button>
+          <button type="button" class="choice-btn" data-theme="lilas" style="--dot:#b3a2d6"><span class="theme-dot"></span>Lilás</button>
+          <button type="button" class="choice-btn" data-theme="dourado" style="--dot:#d4b36a"><span class="theme-dot"></span>Dourado</button>
+          <button type="button" class="choice-btn" data-theme="grafite" style="--dot:#b8c0c8"><span class="theme-dot"></span>Grafite</button>
+          <button type="button" class="choice-btn" data-theme="vermelho" style="--dot:#d28a8a"><span class="theme-dot"></span>Vermelho</button>
         </div>
       </div>
 
@@ -655,6 +697,7 @@
           <label class="toggle-row"><span>Áreas</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="areas" /></label>
           <label class="toggle-row"><span>Cuidados</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="autocuidado" /></label>
           <label class="toggle-row"><span>Notas</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="notas" /></label>
+          <label class="toggle-row"><span>Rotação</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="rotacao" /></label>
           <label class="toggle-row"><span>Treino</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="treino" /></label>
           <label class="toggle-row"><span>Ideias</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="sugestoes" /></label>
           <label class="toggle-row"><span>Spotify</span><input type="checkbox" class="toggle-input tab-toggle" data-tabtoggle="spotify" /></label>
