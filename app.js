@@ -319,11 +319,31 @@
       t.tabIndex = on ? 0 : -1;
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
+    const outgoing = panels.find(p => p.classList.contains('active') && !p.hidden);
     panels.forEach(p => {
       const on = p.id === 'panel-' + target;
       p.classList.toggle('active', on);
-      p.hidden = !on;
     });
+    const incoming = document.getElementById('panel-' + target);
+    if (outgoing) {
+      outgoing.classList.add('panel-exit');
+      outgoing.addEventListener('transitionend', function hideOutgoing() {
+        outgoing.hidden = true;
+        outgoing.classList.remove('panel-exit');
+        outgoing.removeEventListener('transitionend', hideOutgoing);
+      }, { once: true });
+    }
+    if (incoming) {
+      incoming.hidden = false;
+      incoming.classList.add('panel-enter');
+      requestAnimationFrame(() => {
+        incoming.classList.add('panel-enter-done');
+        incoming.addEventListener('animationend', function endEnter() {
+          incoming.classList.remove('panel-enter', 'panel-enter-done');
+          incoming.removeEventListener('animationend', endEnter);
+        }, { once: true });
+      });
+    }
     syncMobileSection(nextTab?.querySelector('.tab-label')?.textContent || target);
     if (options.closeDrawer !== false) closeDrawer();
     if (options.focus && nextTab) nextTab.focus();
@@ -1227,9 +1247,23 @@
   function systemPrefersReducedMotion() {
     try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { return false; }
   }
+  let lastTheme = null;
   function applySettings() {
     const body = document.body;
-    body.dataset.theme = settings.theme || 'obsidiana';
+    const nextTheme = settings.theme || 'obsidiana';
+    if (lastTheme !== null && lastTheme !== nextTheme && !systemPrefersReducedMotion()) {
+      body.classList.add('theme-fading');
+      body.style.opacity = 0;
+      requestAnimationFrame(() => {
+        body.dataset.theme = nextTheme;
+        body.style.opacity = '';
+        body.classList.remove('theme-fading');
+        lastTheme = nextTheme;
+      });
+    } else {
+      body.dataset.theme = nextTheme;
+      lastTheme = nextTheme;
+    }
     if (settings.font && settings.font !== 'normal') body.dataset.font = settings.font; else delete body.dataset.font;
     if (settings.reading) body.dataset.reading = 'comfort'; else delete body.dataset.reading;
     const reduce = settings.reduceMotion === null ? systemPrefersReducedMotion() : !!settings.reduceMotion;
