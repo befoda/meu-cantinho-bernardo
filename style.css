@@ -396,7 +396,7 @@ p, h1, h2, h3 { margin: 0; }
 .energy-btn:hover { border-color: #e6cdd7; transform: translateY(-1px); }
 .energy-btn.active { background: #fff1f6; border-color: #e7bfd0; box-shadow: 0 4px 12px rgba(212,106,140,0.08); }
 .energy-emoji { font-size: 20px; line-height: 1; margin-bottom: 2px; }
-.energy-btn span:nth-child(2) { font-size: 14px; font-weight: 700; color: #3a2830; }
+.energy-btn span:nth-child(2), .energy-btn > span:first-child { font-size: 14px; font-weight: 700; color: #3a2830; }
 .energy-btn small { font-size: 11px; color: var(--ink-muted); line-height: 1.35; }
 
 /* dump */
@@ -667,7 +667,7 @@ body[data-theme="obsidiana"] .greeting-date,
 body[data-theme="obsidiana"] .day-num,
 body[data-theme="obsidiana"] .message-text,
 body[data-theme="obsidiana"] .focus-task,
-body[data-theme="obsidiana"] .energy-btn span:nth-child(2) { color: var(--ink); }
+body[data-theme="obsidiana"] .energy-btn > span:first-child { color: var(--ink); }
 body[data-theme="obsidiana"] .eyebrow,
 body[data-theme="obsidiana"] .card-eyebrow { color: #a8b8ac; }
 body[data-theme="obsidiana"] .pill { background: rgba(159,179,164,.12); color: #d8e2db; }
